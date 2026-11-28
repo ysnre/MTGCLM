@@ -1,0 +1,118 @@
+\begin{table}[ht]
+\centering
+\caption{MTGCLM sonuçları (test_time), ortalama $\pm$ standart sapma}
+\label{tab:results_test_time}
+\begin{tabular}{lrrrrrrr}
+\hline
+Model & BalAcc & MCC & F1(cloudy) & F1(clear) & P(cloudy) & R(cloudy) & Majority \\
+\hline
+A\_norad & 0.958 $\pm$ 0.001 & 0.899 $\pm$ 0.002 & 0.967 $\pm$ 0.001 & 0.931 $\pm$ 0.001 & 0.984 $\pm$ 0.001 & 0.950 $\pm$ 0.002 & 0.686 \\
+A\_sat & 0.957 $\pm$ 0.000 & 0.896 $\pm$ 0.001 & 0.965 $\pm$ 0.000 & 0.929 $\pm$ 0.001 & 0.985 $\pm$ 0.000 & 0.946 $\pm$ 0.001 & 0.686 \\
+B\_full & 0.957 $\pm$ 0.000 & 0.895 $\pm$ 0.002 & 0.965 $\pm$ 0.001 & 0.928 $\pm$ 0.001 & 0.985 $\pm$ 0.000 & 0.945 $\pm$ 0.002 & 0.686 \\
+B\_norad & 0.956 $\pm$ 0.001 & 0.892 $\pm$ 0.005 & 0.964 $\pm$ 0.002 & 0.926 $\pm$ 0.003 & 0.985 $\pm$ 0.001 & 0.944 $\pm$ 0.004 & 0.686 \\
+C\_noawos & 0.958 $\pm$ 0.001 & 0.898 $\pm$ 0.005 & 0.966 $\pm$ 0.002 & 0.930 $\pm$ 0.003 & 0.984 $\pm$ 0.001 & 0.949 $\pm$ 0.004 & 0.686 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{MTGCLM sonuçları (test_station), ortalama $\pm$ standart sapma}
+\label{tab:results_test_station}
+\begin{tabular}{lrrrrrrr}
+\hline
+Model & BalAcc & MCC & F1(cloudy) & F1(clear) & P(cloudy) & R(cloudy) & Majority \\
+\hline
+A\_norad & 0.940 $\pm$ 0.001 & 0.848 $\pm$ 0.002 & 0.967 $\pm$ 0.001 & 0.879 $\pm$ 0.002 & 0.981 $\pm$ 0.001 & 0.955 $\pm$ 0.002 & 0.798 \\
+A\_sat & 0.939 $\pm$ 0.001 & 0.838 $\pm$ 0.005 & 0.964 $\pm$ 0.001 & 0.871 $\pm$ 0.004 & 0.982 $\pm$ 0.000 & 0.948 $\pm$ 0.003 & 0.798 \\
+B\_full & 0.942 $\pm$ 0.001 & 0.841 $\pm$ 0.004 & 0.965 $\pm$ 0.001 & 0.873 $\pm$ 0.003 & 0.983 $\pm$ 0.000 & 0.947 $\pm$ 0.003 & 0.798 \\
+B\_norad & 0.941 $\pm$ 0.001 & 0.836 $\pm$ 0.008 & 0.963 $\pm$ 0.002 & 0.869 $\pm$ 0.007 & 0.983 $\pm$ 0.001 & 0.944 $\pm$ 0.005 & 0.798 \\
+C\_noawos & 0.938 $\pm$ 0.000 & 0.838 $\pm$ 0.005 & 0.965 $\pm$ 0.002 & 0.870 $\pm$ 0.004 & 0.981 $\pm$ 0.001 & 0.949 $\pm$ 0.004 & 0.798 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{MTGCLM sonuçları (test_both), ortalama $\pm$ standart sapma}
+\label{tab:results_test_both}
+\begin{tabular}{lrrrrrrr}
+\hline
+Model & BalAcc & MCC & F1(cloudy) & F1(clear) & P(cloudy) & R(cloudy) & Majority \\
+\hline
+A\_norad & 0.955 $\pm$ 0.001 & 0.899 $\pm$ 0.002 & 0.965 $\pm$ 0.001 & 0.933 $\pm$ 0.002 & 0.978 $\pm$ 0.000 & 0.953 $\pm$ 0.002 & 0.666 \\
+A\_sat & 0.952 $\pm$ 0.001 & 0.890 $\pm$ 0.002 & 0.961 $\pm$ 0.001 & 0.927 $\pm$ 0.001 & 0.979 $\pm$ 0.001 & 0.944 $\pm$ 0.001 & 0.666 \\
+B\_full & 0.952 $\pm$ 0.001 & 0.888 $\pm$ 0.003 & 0.961 $\pm$ 0.001 & 0.926 $\pm$ 0.002 & 0.980 $\pm$ 0.001 & 0.942 $\pm$ 0.002 & 0.666 \\
+B\_norad & 0.950 $\pm$ 0.001 & 0.883 $\pm$ 0.005 & 0.959 $\pm$ 0.002 & 0.922 $\pm$ 0.003 & 0.979 $\pm$ 0.001 & 0.939 $\pm$ 0.005 & 0.666 \\
+C\_noawos & 0.951 $\pm$ 0.002 & 0.889 $\pm$ 0.004 & 0.962 $\pm$ 0.002 & 0.927 $\pm$ 0.003 & 0.977 $\pm$ 0.001 & 0.946 $\pm$ 0.003 & 0.666 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{MTGCLM sonuçları (val), ortalama $\pm$ standart sapma}
+\label{tab:results_val}
+\begin{tabular}{lrrrrrrr}
+\hline
+Model & BalAcc & MCC & F1(cloudy) & F1(clear) & P(cloudy) & R(cloudy) & Majority \\
+\hline
+A\_norad & 0.940 $\pm$ 0.001 & 0.831 $\pm$ 0.004 & 0.970 $\pm$ 0.001 & 0.858 $\pm$ 0.004 & 0.985 $\pm$ 0.001 & 0.955 $\pm$ 0.002 & nan \\
+A\_sat & 0.940 $\pm$ 0.001 & 0.824 $\pm$ 0.003 & 0.968 $\pm$ 0.001 & 0.852 $\pm$ 0.003 & 0.986 $\pm$ 0.000 & 0.951 $\pm$ 0.002 & nan \\
+B\_full & 0.945 $\pm$ 0.001 & 0.827 $\pm$ 0.004 & 0.968 $\pm$ 0.001 & 0.853 $\pm$ 0.004 & 0.988 $\pm$ 0.001 & 0.948 $\pm$ 0.002 & nan \\
+B\_norad & 0.945 $\pm$ 0.001 & 0.823 $\pm$ 0.007 & 0.967 $\pm$ 0.002 & 0.850 $\pm$ 0.006 & 0.989 $\pm$ 0.001 & 0.946 $\pm$ 0.004 & nan \\
+C\_noawos & 0.938 $\pm$ 0.001 & 0.830 $\pm$ 0.006 & 0.970 $\pm$ 0.001 & 0.857 $\pm$ 0.005 & 0.984 $\pm$ 0.001 & 0.956 $\pm$ 0.003 & nan \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{MTGCLM sonuçları (test_time_synop), ortalama $\pm$ standart sapma}
+\label{tab:results_test_time_synop}
+\begin{tabular}{lrrrrrrr}
+\hline
+Model & BalAcc & MCC & F1(cloudy) & F1(clear) & P(cloudy) & R(cloudy) & Majority \\
+\hline
+A\_norad & 0.955 $\pm$ 0.001 & 0.905 $\pm$ 0.002 & 0.961 $\pm$ 0.001 & 0.944 $\pm$ 0.001 & 0.974 $\pm$ 0.001 & 0.948 $\pm$ 0.002 & 0.597 \\
+A\_sat & 0.955 $\pm$ 0.000 & 0.902 $\pm$ 0.001 & 0.959 $\pm$ 0.000 & 0.942 $\pm$ 0.000 & 0.977 $\pm$ 0.000 & 0.943 $\pm$ 0.000 & 0.597 \\
+B\_full & 0.954 $\pm$ 0.000 & 0.901 $\pm$ 0.001 & 0.959 $\pm$ 0.001 & 0.941 $\pm$ 0.001 & 0.977 $\pm$ 0.000 & 0.941 $\pm$ 0.001 & 0.597 \\
+B\_norad & 0.954 $\pm$ 0.001 & 0.900 $\pm$ 0.004 & 0.958 $\pm$ 0.002 & 0.941 $\pm$ 0.002 & 0.977 $\pm$ 0.001 & 0.940 $\pm$ 0.004 & 0.597 \\
+C\_noawos & 0.955 $\pm$ 0.001 & 0.904 $\pm$ 0.004 & 0.960 $\pm$ 0.002 & 0.943 $\pm$ 0.002 & 0.975 $\pm$ 0.001 & 0.945 $\pm$ 0.004 & 0.597 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{MTGCLM sonuçları (test_station_synop), ortalama $\pm$ standart sapma}
+\label{tab:results_test_station_synop}
+\begin{tabular}{lrrrrrrr}
+\hline
+Model & BalAcc & MCC & F1(cloudy) & F1(clear) & P(cloudy) & R(cloudy) & Majority \\
+\hline
+A\_norad & 0.933 $\pm$ 0.001 & 0.846 $\pm$ 0.002 & 0.959 $\pm$ 0.001 & 0.886 $\pm$ 0.001 & 0.972 $\pm$ 0.001 & 0.946 $\pm$ 0.002 & 0.744 \\
+A\_sat & 0.933 $\pm$ 0.001 & 0.842 $\pm$ 0.003 & 0.957 $\pm$ 0.001 & 0.883 $\pm$ 0.002 & 0.973 $\pm$ 0.000 & 0.942 $\pm$ 0.002 & 0.744 \\
+B\_full & 0.937 $\pm$ 0.000 & 0.850 $\pm$ 0.003 & 0.959 $\pm$ 0.001 & 0.889 $\pm$ 0.002 & 0.975 $\pm$ 0.000 & 0.944 $\pm$ 0.002 & 0.744 \\
+B\_norad & 0.936 $\pm$ 0.001 & 0.847 $\pm$ 0.005 & 0.958 $\pm$ 0.002 & 0.887 $\pm$ 0.004 & 0.975 $\pm$ 0.001 & 0.942 $\pm$ 0.005 & 0.744 \\
+C\_noawos & 0.933 $\pm$ 0.000 & 0.845 $\pm$ 0.004 & 0.958 $\pm$ 0.001 & 0.885 $\pm$ 0.003 & 0.972 $\pm$ 0.001 & 0.945 $\pm$ 0.004 & 0.744 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{MTGCLM sonuçları (test_both_synop), ortalama $\pm$ standart sapma}
+\label{tab:results_test_both_synop}
+\begin{tabular}{lrrrrrrr}
+\hline
+Model & BalAcc & MCC & F1(cloudy) & F1(clear) & P(cloudy) & R(cloudy) & Majority \\
+\hline
+A\_norad & 0.949 $\pm$ 0.001 & 0.895 $\pm$ 0.003 & 0.954 $\pm$ 0.001 & 0.941 $\pm$ 0.001 & 0.966 $\pm$ 0.001 & 0.943 $\pm$ 0.003 & 0.573 \\
+A\_sat & 0.947 $\pm$ 0.001 & 0.890 $\pm$ 0.002 & 0.952 $\pm$ 0.001 & 0.937 $\pm$ 0.001 & 0.967 $\pm$ 0.001 & 0.937 $\pm$ 0.001 & 0.573 \\
+B\_full & 0.949 $\pm$ 0.001 & 0.893 $\pm$ 0.002 & 0.953 $\pm$ 0.001 & 0.939 $\pm$ 0.001 & 0.968 $\pm$ 0.002 & 0.939 $\pm$ 0.002 & 0.573 \\
+B\_norad & 0.947 $\pm$ 0.001 & 0.889 $\pm$ 0.003 & 0.951 $\pm$ 0.002 & 0.937 $\pm$ 0.002 & 0.967 $\pm$ 0.002 & 0.936 $\pm$ 0.005 & 0.573 \\
+C\_noawos & 0.948 $\pm$ 0.001 & 0.893 $\pm$ 0.002 & 0.953 $\pm$ 0.001 & 0.939 $\pm$ 0.001 & 0.965 $\pm$ 0.001 & 0.942 $\pm$ 0.002 & 0.573 \\
+\hline
+\end{tabular}
+\end{table}
