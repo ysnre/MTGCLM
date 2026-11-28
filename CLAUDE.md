@@ -1166,6 +1166,14 @@ bulut yoğunluğunu da tutarlı sıraladığının dolaylı kanıtı.
   `python src\run_all.py --h5 C:/mtg/mtg_train_v2.h5 --outdir artifacts_v3_seeds --stage modality --modalities A_sat,A_norad,B_full,B_norad,C_noawos --seeds 4,5,6,7 --loader auto --threads 12`;
   sonra `python src\seed_nested_boot.py --dir artifacts_v3 --extra_dirs artifacts_v3_seeds --tag 7`. Yorum kuralı ön-kayıtta.
 
+### K70 — 28 Kas 2026: B4-S3 7 tohum sonucu (ön-kayıt 28 Kas 10:50) — sonuçlar değişmedi
+- 20 koşu (A_sat, A_norad, B_full, B_norad, C_noawos × tohum 4–7) `artifacts_v3_seeds/`, hepsi 15 epoch, verify; test_time BalAcc 0,955–0,959.
+  `seed_nested_boot.py --extra_dirs artifacts_v3_seeds --tag 7` → `analysis/seed_nested_pairs_7.csv`.
+- 7 tohumlu iç içe GA'lar: AWOS (B_full − C_noawos) test_station +0,0036 [+0,0008, +0,0065] → **tohumdan bağımsız**; radar (B_full − B_norad)
+  test_time +0,0009 [−0,0005, +0,0022], test_station +0,0007 [−0,0006, +0,0020] → **eğitim varyansı içinde**; B_full − A_sat test_time −0,0009
+  [−0,0031, +0,0011]; A_sat − A_norad test_both −0,0026 [−0,0049, −0,0002]. 3 tohumla çelişki yok → kural gereği ifadeler korunur.
+- Ana tablolar 3 tohumla kaldı. Yöntem §3.6'ya iki cümle, Tab. S3'e "Seven seeds" satırları, test_exposure.csv'ye satır. verify_numbers 440/0.
+
 ## 3. Komutlar
 
 ### 3.1 Veri hazırlama (yerel, tek seferlik) — sıra: aux → labels → splits → export
@@ -1427,7 +1435,7 @@ güncel komutlar §3. `task.md` ve `implementation_plan.md` silindi (K64). `note
 - [x] ~~Revizyon (K44)~~ — R1–R20 ve P20 K45–K60'ta tamamlandı; ön-kayıt `docs/revizyon_onkayit.md`.
 - [x] ~~İkinci iç hakem turu: A1–A4, B1–B4', D1~~ — K66.
 - [x] ~~C1 IMS kar testi~~ — K68 (kural sağlandı). Kalan: `mtgclm` ortamında yeniden koşu (`python src/ims_snow_test.py --ims_dir F:/ims`).
-- [ ] **B4-S3 ek tohum koşusu** (K69; ~9 sa) → `seed_nested_boot --tag 7` → metin ön-kayıt kuralına göre.
+- [x] ~~B4-S3 ek tohum koşusu~~ — K70 (sonuçlar değişmedi).
 - [ ] **Windows'ta:** `make_all.py` (Fig. 9 Arial), VM'de koşulan K66 analizlerini `mtgclm` ortamında yeniden koş, `build_docx.py --journal both`.
 - [ ] **Kullanıcının işleri (D2–D9):** refs.bib `verified` denetimi, YZ beyanı (sürüm + tarih), sahiplenme turu, YZ'siz özet, 15 soru, benzerlik taraması, bağımsız sayı doğrulaması, prova.
 - [x] ~~`task.md`'yi v2 fazlarıyla güncelle~~ — dosya silindi; açık işler yalnız bu listede (K64).
