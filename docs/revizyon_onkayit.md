@@ -100,3 +100,24 @@ başlamadan önce yazarların kendi kendine verdiği bir taahhüttür.
     çiftler B_full − A_sat, B_full − B_norad, B_full − C_noawos, A_sat − A_norad; test_time ve test_station. **Yorum kuralı:** metindeki
     her girdi katkısı ifadesi 7 tohumlu iç içe GA'ya göre yazılır — GA sıfırı dışlıyorsa "tohumlardan bağımsız", içeriyorsa "eğitim
     varyansı içinde"; 3 tohumlu sonuçla çelişirse 7 tohumlu sonuç geçerli olur ve fark Yöntem'de belirtilir.
+- **29 Kas 2026, 01:15 (TSİ) — C1b piksel fiziksel imza tanısı (KEŞİFSEL), betik yazılmadan ve koşudan önce.** Gerekçe: IMS testi (K68)
+  farkın karlı piksellerde olduğunu gösterdi ama hatanın CLM'de mi modelde mi olduğunu ayıramaz. Analiz IMS sonucundan SONRA tanımlandığı için
+  **keşifsel** etiketlidir; yine de yorum kuralı aşağıda önceden yazıldı.
+  Pikseller: doğu yaylaları maskesi, kış gündüzü sahneleri (Ara–Mar, 06/09/12 UTC), IMS aynı gün **karlı (4)**, CLM ve model (D_unet_jit,
+  eşik 0,5) geçerli. Gruplar: **AY** = CLM bulutlu & model açık (anlaşmazlık), **AÇ** = ikisi de açık, **BU** = ikisi de bulutlu. Sahne ve grup
+  başına en çok 2000 piksel (tohum 0) rastgele örnek. Girdiler ham sahneden (`infer_scene.build_inputs`, z-skor geri alınarak):
+  VIS0.6 ve NIR1.6 (%), BT10.5 (K), T2m (°C; eğitimle aynı IDW).
+  **Ölçüt:** "açık kar imzası" = VIS0.6 ≥ %30 **ve** NIR1.6 ≤ 0,4 × VIS0.6 (R7/K28 ile aynı) **ve** (BT10.5 − T2m) ≥ AÇ grubunun aynı sahnelerdeki
+  (BT10.5 − T2m) dağılımının 10. yüzdeliği. **Birincil:** F_AY = AY piksellerinde açık kar imzası oranı; karşılaştırma F_AÇ ve F_BU; GA gün blokları
+  bootstrap (B 2000, tohum 0). **Yorum kuralı:** F_AY ≥ 0,5 ve GA'sı F_BU'nun GA'sıyla örtüşmüyorsa → "anlaşmazlık piksellerinin çoğu açık kar
+  imzası taşıyor (CLM hatası lehine)"; F_AY ≤ F_BU + 0,1 → "anlaşmazlık pikselleri bulut gibi görünüyor (model kaçırması lehine)"; arada →
+  "belirsiz". Her durumda ek tabloda raporlanır; metinde keşifsel diye yazılır. Not: ince buz bulutu da NIR1.6'da karanlıktır; sıcaklık ölçütü
+  bunu ayırmak için konuldu, inversiyon açık karı da soğutabileceği için ölçüt AÇ grubuna göre görelidir.
+- **29 Kas 2026, 02:40 (TSİ) — C1b ek: eşik duyarlılığı ve kaynaklar, asıl koşudan önce.** Bu satır yazılırken yalnız 3 sahnelik (2 gün) bir
+  deneme koşusu yapılmıştı (betiğin çalıştığını görmek için; sonucu raporlanmaz). Denemede "ikisi de açık" grubunun VIS0.6 medyanı %25 çıktı,
+  yani %30 eşiği gerçek karı da dışlayabilir; duyarlılık bu yüzden eklendi. **Ana kural ve yorum kuralı değişmedi** (oran 0,4 ↔ NDSI ≥ 0,43;
+  VIS0.6 ≥ %30; sıcaklık ölçütü açık). Kaynak: NDSI = (V − N)/(V + N) (Hall vd. 1995, RSE 54:127–140; kabul edilebilir eşik 0,25–0,45,
+  klasik 0,4); kırmızı bantla (0,64 µm) NDSI SEVIRI'de de Ruyter de Wildt vd. 2007 (RSE 109:29–41; kar: NDSI > 0,15 ve r0.64 > 0,1).
+  **Duyarlılık (betimsel, karar vermez):** NDSI ≥ 0,54 / 0,43 / 0,33 (oran 0,3 / 0,4 / 0,5) × VIS0.6 ≥ %20 / %30 / %40 × sıcaklık ölçütü
+  açık / kapalı; ayrıca literatür varyantı NDSI > 0,15 ve VIS0.6 > %10 (de Ruyter de Wildt vd. 2007), sıcaklık açık. Her varyant için F_AY,
+  F_AÇ, F_BU ve GA.
