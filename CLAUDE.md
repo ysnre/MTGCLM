@@ -1174,6 +1174,23 @@ bulut yoğunluğunu da tutarlı sıraladığının dolaylı kanıtı.
   [−0,0031, +0,0011]; A_sat − A_norad test_both −0,0026 [−0,0049, −0,0002]. 3 tohumla çelişki yok → kural gereği ifadeler korunur.
 - Ana tablolar 3 tohumla kaldı. Yöntem §3.6'ya iki cümle, Tab. S3'e "Seven seeds" satırları, test_exposure.csv'ye satır. verify_numbers 440/0.
 
+### K71 — 29 Kas 2026: bağımsız kanıt çerçevesi; görülmemiş istasyon kar sonucu; C1b fiziksel imza tanısı (keşifsel)
+- **Çerçeve (kullanıcıyla):** referans gözlemci raporu; uydu ürünlerinin hiçbiri "gerçek" değil. Hakemin C1/İtiraz 3 noktası güven değil
+  (1) bağımsızlık (Öz r → görülmemiş 30 istasyon) ve (2) temsil (istasyonsuz dağ pikselleri). IR10.5–T2m tek başına doğrulama olarak reddedildi:
+  model girdisi (döngüsel) ve kış inversiyonunda açık kar da soğuk.
+- **(a)** fullmap.tex + §5.5: kış gündüzü >1500 m, görülmemiş istasyonlar (`snow_vza.csv[test_station]`), 192 açık rapor: model %9,5, CLM %91,8,
+  NWC %19,8 bulutlu. verify_numbers 444/0.
+- **(b)** ön-kayıt 29 Kas 01:15 (keşifsel, IMS sonucundan sonra tanımlandı). `src/snow_signature_pixels.py`: IMS-karlı doğu yaylası kış gündüzü
+  pikselleri AY (CLM bulutlu/model açık), AÇ, BU; VIS0.6 ≥ 30 ve NIR1.6 ≤ 0,4·VIS0.6 ve BT10.5 − T2m ≥ AÇ'nin sahne içi 10. yüzdeliği → F; kural ön-kayıtta.
+  Ham sahneler (F:/turkiye_kesitler) yalnız kullanıcıda → koşu bekliyor. VM'de sözdizimi denetlendi, gerçek veride denenmedi.
+- **(c)** hakem/yapılacaklar dosyalarına 29 Kas notu; "revizyona kaldı" ifadeleri açıklandı.
+- **Formül kaynağı (29 Kas 02:40, ön-kayıt eki asıl koşudan önce):** N/V ≤ 0,4 ⇔ NDSI = (V − N)/(V + N) ≥ 0,43. Hall vd. 1995 (RSE 54:127–140;
+  NDSI ≥ ~0,4, kabul edilebilir 0,25–0,45; su için TM4 > %11) ve kırmızı bantla NDSI SEVIRI'de de Ruyter de Wildt vd. 2007 (RSE 109:29–41; kar NDSI > 0,15
+  ve r0.64 > 0,1) — ikisi de tam metinden okundu → refs.bib `Hall1995` (yeni), `deRuyterdeWildt2007` (verified no → yes). FCI VIS0.6 merkez 0,635 µm,
+  NIR1.6 1,64 µm (ECMWF FCI kanal tablosu). Bulgular kar imzası cümlesine NDSI eşdeğerliği + iki atıf; Tab. S13 notu. Betiğe duyarlılık ızgarası
+  (NDSI 0,54/0,43/0,33 × VIS 20/30/40 × sıcaklık açık/kapalı + de Ruyter de Wildt varyantı) → `snow_signature_pixels_sensitivity.csv`.
+  3 sahnelik deneme koşusu yapıldı (raporlanmaz; `analysis/_deneme/`).
+
 ## 3. Komutlar
 
 ### 3.1 Veri hazırlama (yerel, tek seferlik) — sıra: aux → labels → splits → export
@@ -1436,6 +1453,7 @@ güncel komutlar §3. `task.md` ve `implementation_plan.md` silindi (K64). `note
 - [x] ~~İkinci iç hakem turu: A1–A4, B1–B4', D1~~ — K66.
 - [x] ~~C1 IMS kar testi~~ — K68 (kural sağlandı). Kalan: `mtgclm` ortamında yeniden koşu (`python src/ims_snow_test.py --ims_dir F:/ims`).
 - [x] ~~B4-S3 ek tohum koşusu~~ — K70 (sonuçlar değişmedi).
+- [ ] **C1b koşusu:** `python src\\snow_signature_pixels.py --h5 C:/mtg/mtg_train_v2.h5 --nc_dir F:/turkiye_kesitler` (K71).
 - [ ] **Windows'ta:** `make_all.py` (Fig. 9 Arial), VM'de koşulan K66 analizlerini `mtgclm` ortamında yeniden koş, `build_docx.py --journal both`.
 - [ ] **Kullanıcının işleri (D2–D9):** refs.bib `verified` denetimi, YZ beyanı (sürüm + tarih), sahiplenme turu, YZ'siz özet, 15 soru, benzerlik taraması, bağımsız sayı doğrulaması, prova.
 - [x] ~~`task.md`'yi v2 fazlarıyla güncelle~~ — dosya silindi; açık işler yalnız bu listede (K64).
