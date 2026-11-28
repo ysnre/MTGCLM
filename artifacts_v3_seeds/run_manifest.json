@@ -1,0 +1,142 @@
+{
+  "A_sat_s4": {
+    "stage": "modality",
+    "ok": true,
+    "minutes": 25.9,
+    "finished": "2026-11-28 11:48:01",
+    "cmd": "C:\\Users\\yasiner\\AppData\\Local\\anaconda3\\envs\\mtgclm\\python.exe E:\\belgeler\\MTGCLM\\src\\train.py --h5 C:\\mtg\\mtg_train_v2.h5 --outdir E:\\belgeler\\MTGCLM\\artifacts_v3_seeds --loader auto --threads 12 --split E:\\belgeler\\MTGCLM\\splits\\split_v2_verify.npz --model medium_flat --seed 4 --results E:\\belgeler\\MTGCLM\\artifacts_v3_seeds\\A_sat_s4.json"
+  },
+  "A_norad_s4": {
+    "stage": "modality",
+    "ok": true,
+    "minutes": 25.3,
+    "finished": "2026-11-28 12:13:17",
+    "cmd": "C:\\Users\\yasiner\\AppData\\Local\\anaconda3\\envs\\mtgclm\\python.exe E:\\belgeler\\MTGCLM\\src\\train.py --h5 C:\\mtg\\mtg_train_v2.h5 --outdir E:\\belgeler\\MTGCLM\\artifacts_v3_seeds --loader auto --threads 12 --split E:\\belgeler\\MTGCLM\\splits\\split_v2_verify.npz --model medium_flat --seed 4 --base_channels fci --results E:\\belgeler\\MTGCLM\\artifacts_v3_seeds\\A_norad_s4.json"
+  },
+  "B_full_s4": {
+    "stage": "modality",
+    "ok": true,
+    "minutes": 28.3,
+    "finished": "2026-11-28 12:41:37",
+    "cmd": "C:\\Users\\yasiner\\AppData\\Local\\anaconda3\\envs\\mtgclm\\python.exe E:\\belgeler\\MTGCLM\\src\\train.py --h5 C:\\mtg\\mtg_train_v2.h5 --outdir E:\\belgeler\\MTGCLM\\artifacts_v3_seeds --loader auto --threads 12 --split E:\\belgeler\\MTGCLM\\splits\\split_v2_verify.npz --model medium_flat --seed 4 --aux --results E:\\belgeler\\MTGCLM\\artifacts_v3_seeds\\B_full_s4.json"
+  },
+  "B_norad_s4": {
+    "stage": "modality",
+    "ok": true,
+    "minutes": 28.5,
+    "finished": "2026-11-28 13:10:07",
+    "cmd": "C:\\Users\\yasiner\\AppData\\Local\\anaconda3\\envs\\mtgclm\\python.exe E:\\belgeler\\MTGCLM\\src\\train.py --h5 C:\\mtg\\mtg_train_v2.h5 --outdir E:\\belgeler\\MTGCLM\\artifacts_v3_seeds --loader auto --threads 12 --split E:\\belgeler\\MTGCLM\\splits\\split_v2_verify.npz --model medium_flat --seed 4 --base_channels fci --aux --aux_channels t2m,rh2m,elev,cos_sza --results E:\\belgeler\\MTGCLM\\artifacts_v3_seeds\\B_norad_s4.json"
+  },
+  "C_noawos_s4": {
+    "stage": "modality",
+    "ok": true,
+    "minutes": 27.5,
+    "finished": "2026-11-28 13:37:34",
+    "cmd": "C:\\Users\\yasiner\\AppData\\Local\\anaconda3\\envs\\mtgclm\\python.exe E:\\belgeler\\MTGCLM\\src\\train.py --h5 C:\\mtg\\mtg_train_v2.h5 --outdir E:\\belgeler\\MTGCLM\\artifacts_v3_seeds --loader auto --threads 12 --split E:\\belgeler\\MTGCLM\\splits\\split_v2_verify.npz --model medium_flat --seed 4 --aux --aux_channels cos_sza,elev,radar_cov --results E:\\belgeler\\MTGCLM\\artifacts_v3_seeds\\C_noawos_s4.json"
+  },
+  "A_sat_s5": {
+    "stage": "modality",
+    "ok": true,
+    "minutes": 26.3,
+    "finished": "2026-11-28 14:03:50",
+    "cmd": "C:\\Users\\yasiner\\AppData\\Local\\anaconda3\\envs\\mtgclm\\python.exe E:\\belgeler\\MTGCLM\\src\\train.py --h5 C:\\mtg\\mtg_train_v2.h5 --outdir E:\\belgeler\\MTGCLM\\artifacts_v3_seeds --loader auto --threads 12 --split E:\\belgeler\\MTGCLM\\splits\\split_v2_verify.npz --model medium_flat --seed 5 --results E:\\belgeler\\MTGCLM\\artifacts_v3_seeds\\A_sat_s5.json"
+  },
+  "A_norad_s5": {
+    "stage": "modality",
+    "ok": true,
+    "minutes": 25.1,
+    "finished": "2026-11-28 14:28:59",
+    "cmd": "C:\\Users\\yasiner\\AppData\\Local\\anaconda3\\envs\\mtgclm\\python.exe E:\\belgeler\\MTGCLM\\src\\train.py --h5 C:\\mtg\\mtg_train_v2.h5 --outdir E:\\belgeler\\MTGCLM\\artifacts_v3_seeds --loader auto --threads 12 --split E:\\belgeler\\MTGCLM\\splits\\split_v2_verify.npz --model medium_flat --seed 5 --base_channels fci --results E:\\belgeler\\MTGCLM\\artifacts_v3_seeds\\A_norad_s5.json"
+  },
+  "B_full_s5": {
+    "stage": "modality",
+    "ok": true,
+    "minutes": 28.8,
+    "finished": "2026-11-28 14:57:45",
+    "cmd": "C:\\Users\\yasiner\\AppData\\Local\\anaconda3\\envs\\mtgclm\\python.exe E:\\belgeler\\MTGCLM\\src\\train.py --h5 C:\\mtg\\mtg_train_v2.h5 --outdir E:\\belgeler\\MTGCLM\\artifacts_v3_seeds --loader auto --threads 12 --split E:\\belgeler\\MTGCLM\\splits\\split_v2_verify.npz --model medium_flat --seed 5 --aux --results E:\\belgeler\\MTGCLM\\artifacts_v3_seeds\\B_full_s5.json"
+  },
+  "B_norad_s5": {
+    "stage": "modality",
+    "ok": true,
+    "minutes": 29.6,
+    "finished": "2026-11-28 15:27:22",
+    "cmd": "C:\\Users\\yasiner\\AppData\\Local\\anaconda3\\envs\\mtgclm\\python.exe E:\\belgeler\\MTGCLM\\src\\train.py --h5 C:\\mtg\\mtg_train_v2.h5 --outdir E:\\belgeler\\MTGCLM\\artifacts_v3_seeds --loader auto --threads 12 --split E:\\belgeler\\MTGCLM\\splits\\split_v2_verify.npz --model medium_flat --seed 5 --base_channels fci --aux --aux_channels t2m,rh2m,elev,cos_sza --results E:\\belgeler\\MTGCLM\\artifacts_v3_seeds\\B_norad_s5.json"
+  },
+  "C_noawos_s5": {
+    "stage": "modality",
+    "ok": true,
+    "minutes": 28.8,
+    "finished": "2026-11-28 15:56:09",
+    "cmd": "C:\\Users\\yasiner\\AppData\\Local\\anaconda3\\envs\\mtgclm\\python.exe E:\\belgeler\\MTGCLM\\src\\train.py --h5 C:\\mtg\\mtg_train_v2.h5 --outdir E:\\belgeler\\MTGCLM\\artifacts_v3_seeds --loader auto --threads 12 --split E:\\belgeler\\MTGCLM\\splits\\split_v2_verify.npz --model medium_flat --seed 5 --aux --aux_channels cos_sza,elev,radar_cov --results E:\\belgeler\\MTGCLM\\artifacts_v3_seeds\\C_noawos_s5.json"
+  },
+  "A_sat_s6": {
+    "stage": "modality",
+    "ok": true,
+    "minutes": 27.2,
+    "finished": "2026-11-28 16:23:20",
+    "cmd": "C:\\Users\\yasiner\\AppData\\Local\\anaconda3\\envs\\mtgclm\\python.exe E:\\belgeler\\MTGCLM\\src\\train.py --h5 C:\\mtg\\mtg_train_v2.h5 --outdir E:\\belgeler\\MTGCLM\\artifacts_v3_seeds --loader auto --threads 12 --split E:\\belgeler\\MTGCLM\\splits\\split_v2_verify.npz --model medium_flat --seed 6 --results E:\\belgeler\\MTGCLM\\artifacts_v3_seeds\\A_sat_s6.json"
+  },
+  "A_norad_s6": {
+    "stage": "modality",
+    "ok": true,
+    "minutes": 26.3,
+    "finished": "2026-11-28 16:49:39",
+    "cmd": "C:\\Users\\yasiner\\AppData\\Local\\anaconda3\\envs\\mtgclm\\python.exe E:\\belgeler\\MTGCLM\\src\\train.py --h5 C:\\mtg\\mtg_train_v2.h5 --outdir E:\\belgeler\\MTGCLM\\artifacts_v3_seeds --loader auto --threads 12 --split E:\\belgeler\\MTGCLM\\splits\\split_v2_verify.npz --model medium_flat --seed 6 --base_channels fci --results E:\\belgeler\\MTGCLM\\artifacts_v3_seeds\\A_norad_s6.json"
+  },
+  "B_full_s6": {
+    "stage": "modality",
+    "ok": true,
+    "minutes": 29.6,
+    "finished": "2026-11-28 17:19:17",
+    "cmd": "C:\\Users\\yasiner\\AppData\\Local\\anaconda3\\envs\\mtgclm\\python.exe E:\\belgeler\\MTGCLM\\src\\train.py --h5 C:\\mtg\\mtg_train_v2.h5 --outdir E:\\belgeler\\MTGCLM\\artifacts_v3_seeds --loader auto --threads 12 --split E:\\belgeler\\MTGCLM\\splits\\split_v2_verify.npz --model medium_flat --seed 6 --aux --results E:\\belgeler\\MTGCLM\\artifacts_v3_seeds\\B_full_s6.json"
+  },
+  "B_norad_s6": {
+    "stage": "modality",
+    "ok": true,
+    "minutes": 29.3,
+    "finished": "2026-11-28 17:48:32",
+    "cmd": "C:\\Users\\yasiner\\AppData\\Local\\anaconda3\\envs\\mtgclm\\python.exe E:\\belgeler\\MTGCLM\\src\\train.py --h5 C:\\mtg\\mtg_train_v2.h5 --outdir E:\\belgeler\\MTGCLM\\artifacts_v3_seeds --loader auto --threads 12 --split E:\\belgeler\\MTGCLM\\splits\\split_v2_verify.npz --model medium_flat --seed 6 --base_channels fci --aux --aux_channels t2m,rh2m,elev,cos_sza --results E:\\belgeler\\MTGCLM\\artifacts_v3_seeds\\B_norad_s6.json"
+  },
+  "C_noawos_s6": {
+    "stage": "modality",
+    "ok": true,
+    "minutes": 28.7,
+    "finished": "2026-11-28 18:17:14",
+    "cmd": "C:\\Users\\yasiner\\AppData\\Local\\anaconda3\\envs\\mtgclm\\python.exe E:\\belgeler\\MTGCLM\\src\\train.py --h5 C:\\mtg\\mtg_train_v2.h5 --outdir E:\\belgeler\\MTGCLM\\artifacts_v3_seeds --loader auto --threads 12 --split E:\\belgeler\\MTGCLM\\splits\\split_v2_verify.npz --model medium_flat --seed 6 --aux --aux_channels cos_sza,elev,radar_cov --results E:\\belgeler\\MTGCLM\\artifacts_v3_seeds\\C_noawos_s6.json"
+  },
+  "A_sat_s7": {
+    "stage": "modality",
+    "ok": true,
+    "minutes": 27.2,
+    "finished": "2026-11-28 18:44:25",
+    "cmd": "C:\\Users\\yasiner\\AppData\\Local\\anaconda3\\envs\\mtgclm\\python.exe E:\\belgeler\\MTGCLM\\src\\train.py --h5 C:\\mtg\\mtg_train_v2.h5 --outdir E:\\belgeler\\MTGCLM\\artifacts_v3_seeds --loader auto --threads 12 --split E:\\belgeler\\MTGCLM\\splits\\split_v2_verify.npz --model medium_flat --seed 7 --results E:\\belgeler\\MTGCLM\\artifacts_v3_seeds\\A_sat_s7.json"
+  },
+  "A_norad_s7": {
+    "stage": "modality",
+    "ok": true,
+    "minutes": 26.0,
+    "finished": "2026-11-28 19:10:27",
+    "cmd": "C:\\Users\\yasiner\\AppData\\Local\\anaconda3\\envs\\mtgclm\\python.exe E:\\belgeler\\MTGCLM\\src\\train.py --h5 C:\\mtg\\mtg_train_v2.h5 --outdir E:\\belgeler\\MTGCLM\\artifacts_v3_seeds --loader auto --threads 12 --split E:\\belgeler\\MTGCLM\\splits\\split_v2_verify.npz --model medium_flat --seed 7 --base_channels fci --results E:\\belgeler\\MTGCLM\\artifacts_v3_seeds\\A_norad_s7.json"
+  },
+  "B_full_s7": {
+    "stage": "modality",
+    "ok": true,
+    "minutes": 29.2,
+    "finished": "2026-11-28 19:39:38",
+    "cmd": "C:\\Users\\yasiner\\AppData\\Local\\anaconda3\\envs\\mtgclm\\python.exe E:\\belgeler\\MTGCLM\\src\\train.py --h5 C:\\mtg\\mtg_train_v2.h5 --outdir E:\\belgeler\\MTGCLM\\artifacts_v3_seeds --loader auto --threads 12 --split E:\\belgeler\\MTGCLM\\splits\\split_v2_verify.npz --model medium_flat --seed 7 --aux --results E:\\belgeler\\MTGCLM\\artifacts_v3_seeds\\B_full_s7.json"
+  },
+  "B_norad_s7": {
+    "stage": "modality",
+    "ok": true,
+    "minutes": 30.5,
+    "finished": "2026-11-28 20:10:05",
+    "cmd": "C:\\Users\\yasiner\\AppData\\Local\\anaconda3\\envs\\mtgclm\\python.exe E:\\belgeler\\MTGCLM\\src\\train.py --h5 C:\\mtg\\mtg_train_v2.h5 --outdir E:\\belgeler\\MTGCLM\\artifacts_v3_seeds --loader auto --threads 12 --split E:\\belgeler\\MTGCLM\\splits\\split_v2_verify.npz --model medium_flat --seed 7 --base_channels fci --aux --aux_channels t2m,rh2m,elev,cos_sza --results E:\\belgeler\\MTGCLM\\artifacts_v3_seeds\\B_norad_s7.json"
+  },
+  "C_noawos_s7": {
+    "stage": "modality",
+    "ok": true,
+    "minutes": 29.8,
+    "finished": "2026-11-28 20:39:51",
+    "cmd": "C:\\Users\\yasiner\\AppData\\Local\\anaconda3\\envs\\mtgclm\\python.exe E:\\belgeler\\MTGCLM\\src\\train.py --h5 C:\\mtg\\mtg_train_v2.h5 --outdir E:\\belgeler\\MTGCLM\\artifacts_v3_seeds --loader auto --threads 12 --split E:\\belgeler\\MTGCLM\\splits\\split_v2_verify.npz --model medium_flat --seed 7 --aux --aux_channels cos_sza,elev,radar_cov --results E:\\belgeler\\MTGCLM\\artifacts_v3_seeds\\C_noawos_s7.json"
+  }
+}
