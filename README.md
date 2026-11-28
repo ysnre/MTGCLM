@@ -157,6 +157,7 @@ yollar depo köküne göredir):
 | Ürün kapsamı yanlılığı (B1) | `python src/coverage_bias.py` | `analysis/coverage_bias.csv`, `coverage_bias_strata.csv` |
 | Doğrulanmamış METAR açıklarının profili (B2) | `python src/removed_metar_profile.py` | `analysis/removed_metar_profile.csv`, `_strata.csv` |
 | Yükseklik, kıyı, eğim ve arazi örtüsü kırılımı (B3, B3b, B3c; WorldCover GeoTIFF GEE'den, bkz. CLAUDE.md K69) | `python src/surface_breakdown.py --dir artifacts_v3 --slope --landcover data/landcover/mtgclm_worldcover2021_mode.tif` | `analysis/surface_breakdown.csv` |
+| Keşifsel: karlı piksellerde CLM–model anlaşmazlığının fiziksel imzası (C1b; ham FCI sahneleri gerekir) | `python src/snow_signature_pixels.py --h5 <h5> --nc_dir <sahne klasörü>` | `analysis/snow_signature_pixels.csv` |
 | IMS 1 km kar analiziyle kış gündüzü CLM − model (C1; IMS G02156 dosyaları ayrıca indirilir) | `python src/ims_snow_test.py --ims_dir <ims klasörü>` | `analysis/ims_snow_test.csv`, `_months.csv` |
 | Bulut sıklığı duyarlılığı (R10) | `python src/cloud_freq_sensitivity.py` | `climatology/cloud_freq_sensitivity.csv` |
 
