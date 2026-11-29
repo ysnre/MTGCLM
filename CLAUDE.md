@@ -1191,6 +1191,15 @@ bulut yoğunluğunu da tutarlı sıraladığının dolaylı kanıtı.
   (NDSI 0,54/0,43/0,33 × VIS 20/30/40 × sıcaklık açık/kapalı + de Ruyter de Wildt varyantı) → `snow_signature_pixels_sensitivity.csv`.
   3 sahnelik deneme koşusu yapıldı (raporlanmaz; `analysis/_deneme/`).
 
+### K72 — 29 Kas 2026: C1b piksel kar imzası sonucu — ön-kayıtlı kurala göre BELİRSİZ
+- Kullanıcı makinesinde koşuldu (317 sahne, 95–96 gün). Ana ölçüt (NDSI ≥ 0,43 ⇔ N/V ≤ 0,4, VIS0.6 ≥ %30, ΔT ≥ AÇ'nin sahne içi 10. yüzdeliği):
+  açık kar imzası payı AY (CLM bulutlu/model açık) 0,336 [0,297, 0,372], AÇ 0,144, BU 0,035 → kural (AY ≥ 0,5 ya da AY ≤ BU + 0,1) sağlanmadı: **belirsiz**.
+- Betimsel (kural dışı): AY kar indeksi ve sıcaklıkta açığa benziyor (N/V medyan 0,22 vs AÇ 0,35, BU 0,55; BT10.5 − T2m −3,5 vs −0,8, −14,7 K), ama
+  parlaklıkta buluta (VIS0.6 31,1 vs 18,0, 32,3); 19 duyarlılık varyantının hepsinde AY payı üç grubun en yükseği. Mutlak 0,5 eşiği kötü kalibre edilmişti:
+  "ikisi de açık" karlı piksellerin bile yalnız %14'ü ölçütü geçiyor (VIS ≥ %30 alçak güneşte/ormanlı yamaçta karı dışlıyor). İnce buz bulutu dışlanamaz.
+- Metin: fullmap.tex IMS paragrafından sonra 3 cümle ("inconclusive by its pre-set rule" önce). Ek tablo `tabS19_snow_signature` (TAAC Tab. S18),
+  test_exposure.csv'ye satır. verify_numbers 453/0; TAAC 33 + 17, MAP 35 + 15 sayfa.
+
 ## 3. Komutlar
 
 ### 3.1 Veri hazırlama (yerel, tek seferlik) — sıra: aux → labels → splits → export
@@ -1453,7 +1462,7 @@ güncel komutlar §3. `task.md` ve `implementation_plan.md` silindi (K64). `note
 - [x] ~~İkinci iç hakem turu: A1–A4, B1–B4', D1~~ — K66.
 - [x] ~~C1 IMS kar testi~~ — K68 (kural sağlandı). Kalan: `mtgclm` ortamında yeniden koşu (`python src/ims_snow_test.py --ims_dir F:/ims`).
 - [x] ~~B4-S3 ek tohum koşusu~~ — K70 (sonuçlar değişmedi).
-- [ ] **C1b koşusu:** `python src\\snow_signature_pixels.py --h5 C:/mtg/mtg_train_v2.h5 --nc_dir F:/turkiye_kesitler` (K71).
+- [x] ~~C1b koşusu~~ — K72 (belirsiz).
 - [ ] **Windows'ta:** `make_all.py` (Fig. 9 Arial), VM'de koşulan K66 analizlerini `mtgclm` ortamında yeniden koş, `build_docx.py --journal both`.
 - [ ] **Kullanıcının işleri (D2–D9):** refs.bib `verified` denetimi, YZ beyanı (sürüm + tarih), sahiplenme turu, YZ'siz özet, 15 soru, benzerlik taraması, bağımsız sayı doğrulaması, prova.
 - [x] ~~`task.md`'yi v2 fazlarıyla güncelle~~ — dosya silindi; açık işler yalnız bu listede (K64).
