@@ -121,3 +121,9 @@ başlamadan önce yazarların kendi kendine verdiği bir taahhüttür.
   **Duyarlılık (betimsel, karar vermez):** NDSI ≥ 0,54 / 0,43 / 0,33 (oran 0,3 / 0,4 / 0,5) × VIS0.6 ≥ %20 / %30 / %40 × sıcaklık ölçütü
   açık / kapalı; ayrıca literatür varyantı NDSI > 0,15 ve VIS0.6 > %10 (de Ruyter de Wildt vd. 2007), sıcaklık açık. Her varyant için F_AY,
   F_AÇ, F_BU ve GA.
+- **3 Ara 2026, 15:45 (TSİ) — radar katkısının mekanizması (betimsel, karar vermez), koşudan önce.** Gerekçe: kullanıcı sorusu "radar
+  katkısı neden düşük?"; Tartışma §5.3'te gerekçe yalnız tek cümle. `src/radar_mechanism.py`: test kümeleri (üçü birlikte), CNN tüm girdiler
+  (3 tohum ortalama olasılık ≥ 0,5), istasyon pikselinde radar (center_values; eko = merkez ≥ 32, K65 ile aynı; zayıf eko > 1).
+  Raporlanacaklar: (1) bulutlu raporlarda eko payı, okta başına; (2) bulutlu raporlarda POD eko var/yok; (3) kaçırmalarda ve yakalamalarda
+  eko payı; (4) açık raporlarda eko payı (yer yankısı); (5) eko payının radar kapsamı (radar_cov tertilleri, menzil) ile değişimi.
+  Yorum kuralı yok; metne en çok bir–iki cümle ve bir ek tablo girer. Hiçbir model/eşik değişmez.
