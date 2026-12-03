@@ -1220,6 +1220,14 @@ bulut yoğunluğunu da tutarlı sıraladığının dolaylı kanıtı.
   bulutu görmüyor. Açık raporlarda eko %1,6 (yer yankısı küçük). Radar uzaklığı tertilleri %17 / %23 / %20 → menzil/ışın yüksekliği ana neden değil.
 - Tartışma §5.3 radar cümlesi bu sayılarla yeniden yazıldı; ek tablo `tabS20_radar` (TAAC Tab. S20). verify_numbers 457/0; TAAC 34 + 18, MAP 35 + 16.
 
+### K75 — 3 Ara 2026: Zenodo v1.4 yayımlandı ve doğrulandı; GitHub v1.4 etiketi yanlış commit'te
+- **Zenodo v1.4: DOI 10.5281/zenodo.24785858** (3 Ara 2026, CC BY 4.0). Kayıttaki 7 dosyanın md5'i yerel `zenodo_package/v1.4_upload/` ile birebir
+  (results.zip `radar_mechanism.csv` dahil). Concept DOI 10.5281/zenodo.24112649 değişmedi.
+- Backmatter Code availability ("tagged v1.4", "version 1.4", yeni DOI), CITATION.cff, README, `docs/release_notes_v1.4.md` güncellendi.
+- **GitHub:** `v1.4` sürümü/etiketi `a7b5874`'te (K72 commit'i) oluşturulmuş; v1.4 içeriği (zenodo betiği, sürüm notu, radar analizi, DOI) sonraki
+  commit'lerde. Yerel main origin'in 9 commit önünde (push edilmemiş). Çözüm: commit + push, etiketi son commit'e taşı (`git tag -f v1.4`,
+  `git push -f origin v1.4`), sürüm metnine `docs/release_notes_v1.4.md`'yi koy.
+
 ## 3. Komutlar
 
 ### 3.1 Veri hazırlama (yerel, tek seferlik) — sıra: aux → labels → splits → export
