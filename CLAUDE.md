@@ -1200,6 +1200,26 @@ bulut yoğunluğunu da tutarlı sıraladığının dolaylı kanıtı.
 - Metin: fullmap.tex IMS paragrafından sonra 3 cümle ("inconclusive by its pre-set rule" önce). Ek tablo `tabS19_snow_signature` (TAAC Tab. S18),
   test_exposure.csv'ye satır. verify_numbers 453/0; TAAC 33 + 17, MAP 35 + 15 sayfa.
 
+### K73 — 1 Ara 2026: açık teknik işler — Zenodo v1.4 paketi, MAP tutarlılığı, gönderim paketi, sahiplenme tablosu
+- **Zenodo v1.4:** `make_zenodo_package.py --extra_results` (varsayılan artifacts_v3_seeds → results/artifacts_v3_seeds/). Komut:
+  `python src/make_zenodo_package.py --version 1.4 --index data/public/mtg_index.csv --out zenodo_package/v1.4` (192 dosya, 108,2 MB;
+  `snow_signature_pixels_sample.csv.gz` ve `_deneme/` glob dışında — FCI değeri içeriyor). Zip'ler `zenodo_package/v1.4_upload/`.
+  Sürüm notu `docs/release_notes_v1.4.md` (DOI yayımlanınca eklenecek). **Bekleyen:** kullanıcı GitHub v1.4 etiketi + Zenodo yükleme →
+  DOI'yi backmatter Code availability, CITATION.cff, README, sürüm notuna işle.
+- **MAP:** Öz radar/AWOS cümlesi 7 tohum sonucuna göre ("on unseen weeks neither exceeds the variance between training seeds"), 248 kelime;
+  kapak mektubu aynı dille. TAAC kapak mektubu güncel.
+- **Gönderim paketi:** `export_figures.py` (Fig. 8 = Fig09 f panelli), final PDF'ler ve kapak mektupları `paper/submission/{taac,map}/`'a kopyalandı.
+  Word: kullanıcı `build_docx.py` sonrası `submission/word/*.docx` → `submission/{taac,map}/`.
+- **Sahiplenme tablosu:** `docs/paper/sahiplenme_tablosu_2026-12-01.md` (D4; öncelik 1: Öz, Sonuç, Giriş katkılar, Tartışma).
+- Karakter (karar: şimdilik kısaltma yok): TAAC 88 244, MAP ~90 000 (sınır 100 000).
+
+### K74 — 3 Ara 2026: radar katkısı neden küçük (betimsel; ön-kayıt 15:45)
+- `src/radar_mechanism.py` → `analysis/radar_mechanism.csv` (test kümeleri birlikte, B_full 3 tohum ort. ≥ 0,5; istasyon pikseli radar, eko ≥ 32).
+  Bulutlu raporların %19,8'inde eko (zayıf dahil %29,3; okta 5–6 %11–15, okta 7–8 %32–36); eko varken POD 0,995, yokken 0,930;
+  **kaçırmaların yalnız %1,8'inde eko** (yakalamalarda %20,9) → radar ancak uydunun zaten gördüğü yağışlı bulutu görüyor, kaçırılan yarı saydam
+  bulutu görmüyor. Açık raporlarda eko %1,6 (yer yankısı küçük). Radar uzaklığı tertilleri %17 / %23 / %20 → menzil/ışın yüksekliği ana neden değil.
+- Tartışma §5.3 radar cümlesi bu sayılarla yeniden yazıldı; ek tablo `tabS20_radar` (TAAC Tab. S20). verify_numbers 457/0; TAAC 34 + 18, MAP 35 + 16.
+
 ## 3. Komutlar
 
 ### 3.1 Veri hazırlama (yerel, tek seferlik) — sıra: aux → labels → splits → export
