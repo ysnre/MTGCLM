@@ -1,0 +1,18 @@
+ölçü,alt_grup,n,pay
+bulutlu raporlarda eko payı,tümü,69879,0.1983
+bulutlu raporlarda zayıf eko dahil eko payı,tümü,69879,0.2931
+bulutlu raporlarda eko payı,okta 5,36956,0.1485
+bulutlu raporlarda eko payı,okta 6,10842,0.1075
+bulutlu raporlarda eko payı,okta 7,16387,0.3184
+bulutlu raporlarda eko payı,okta 8,5427,0.3586
+bulutlu raporlarda eko payı,okta 9,267,0.1610
+bulutlu raporlarda yakalama oranı (POD),eko var,13859,0.9949
+bulutlu raporlarda yakalama oranı (POD),eko yok,56020,0.9296
+eko payı,kaçırmalar (bulutlu/model açık),4013,0.0177
+eko payı,yakalamalar (bulutlu/model bulutlu),65866,0.2093
+açık raporlarda eko payı (yer yankısı/clutter),tümü,25069,0.0158
+açık raporlarda eko payı (yer yankısı/clutter),yanlış alarmlar,1038,0.0289
+bulutlu raporlarda eko payı (radar uzaklığı),kapsam dışı (cov = 0),725,0.0000
+bulutlu raporlarda eko payı (radar uzaklığı),uzak (cov < 0.75),22982,0.1726
+bulutlu raporlarda eko payı (radar uzaklığı),orta (0.75–0.88),21913,0.2273
+bulutlu raporlarda eko payı (radar uzaklığı),yakın (cov ≥ 0.88),24259,0.2024
