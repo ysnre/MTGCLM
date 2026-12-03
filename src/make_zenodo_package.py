@@ -94,6 +94,8 @@ def main():
     ap.add_argument("--include_sample", action="store_true", help="eski düzen: FCI yamalı açık örneklem (v1.0–v1.2)")
     ap.add_argument("--include_mgm", action="store_true", help="Katman (b)'yi de ekle (MGM yeniden dağıtım izniyle)")
     ap.add_argument("--results_dir", default="artifacts_v3")
+    ap.add_argument("--extra_results", default="artifacts_v3_seeds",
+                    help="Ek koşu klasörleri (virgülle; yalnız *.json) → results/<klasör>/ (v1.4: tohum 4–7, K70)")
     ap.add_argument("--checkpoints", default=CKPT_DEFAULT, help="virgülle ayrılmış dosya adları (checkpoints/ altında)")
     ap.add_argument("--version", default="1.1", help="Zenodo sürüm etiketi (ör. 1.1)")
     ap.add_argument("--dry_run", action="store_true")
@@ -114,6 +116,10 @@ def main():
     for f in sorted(glob.glob(os.path.join(R, "*.json"))):
         if os.path.basename(f) not in ("run_manifest.json",):
             plan.append((f, "results/" + os.path.basename(f), "derived"))
+    for d in [c.strip() for c in args.extra_results.split(",") if c.strip()]:
+        for f in sorted(glob.glob(os.path.join(d, "*.json"))):
+            if os.path.basename(f) not in ("run_manifest.json",):
+                plan.append((f, f"results/{os.path.basename(os.path.normpath(d))}/" + os.path.basename(f), "derived"))
     for f in sorted(glob.glob(os.path.join(R, "analysis", "*.csv")) + glob.glob(os.path.join(R, "analysis", "*.json"))
                     + glob.glob(os.path.join(R, "analysis", "*.md"))):
         if os.path.basename(f) in EXCLUDE_ANALYSIS:
