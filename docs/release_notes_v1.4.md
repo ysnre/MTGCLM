@@ -2,7 +2,7 @@
 
 Station-trained cloud mask for Meteosat Third Generation FCI over Türkiye. This release corresponds to the submitted
 manuscript and supersedes v1.3. Zenodo archive (all versions): https://doi.org/10.5281/zenodo.24112649 — this version:
-DOI assigned on publication (to be added).
+https://doi.org/10.5281/zenodo.24785858
 
 ## New since v1.3 (second internal review, 27 Nov – 1 Dec 2026)
 - Nested seed-and-block bootstrap for paired differences (`seed_nested_boot.py`), with four further training seeds for the
@@ -13,6 +13,7 @@ DOI assigned on publication (to be added).
   (`ref_rows_cache.py`).
 - Independent snow analysis test with the daily 1-km IMS snow and ice analysis (`ims_snow_test.py`; IMS files from NSIDC
   G02156, not redistributed) and an exploratory pixel snow-signature diagnostic (`snow_signature_pixels.py`).
+- Radar mechanism: echo at the station pixel versus detection of cloudy reports (`radar_mechanism.py`).
 - Pre-registration of every new analysis in `docs/revizyon_onkayit.md` before it was run.
 
 ## Zenodo record (v1.4)
