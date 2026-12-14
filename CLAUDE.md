@@ -4,7 +4,7 @@ Bu dosya, Claude Code / Cowork oturumlarının projeyi sıfırdan anlamadan kald
 devam edebilmesi için tutulur. **Yeni bir karar alındığında (model seçimi, veri bölme,
 etiket politikası, eğitim komutu) bu dosyaya birkaç satır ekleyin.**
 
-Son güncelleme: 2026-11-28
+Son güncelleme: 2026-12-14
 
 ---
 
@@ -1151,6 +1151,8 @@ bulut yoğunluğunu da tutarlı sıraladığının dolaylı kanıtı.
 - Metin: fullmap.tex (yeni paragraf), Tartışma §5.5, Sonuç TAAC ¶ ("remains to be tested" → bağımsız kar analizi karlı piksellere yerleştiriyor;
   tüm dönem harita farkı yine keşifsel). Ek tablo `tabS18_ims` (TAAC Tab. S17); refs.bib `USNIC_IMS` (yedek `refs.bib.bak_20261128`);
   test_exposure.csv'ye satır. verify_numbers 430/0; TAAC 33 + 15, MAP 34 + 13 sayfa. VM'de koşuldu → `mtgclm` ortamında bir kez yeniden koşulmalı.
+- **Güncelleme (14 Ara 2026):** kullanıcı `mtgclm` ortamında (Windows) `python src\ims_snow_test.py --ims_dir F:/ims` ile yeniden koştu;
+  `ims_snow_test.csv`, `_months.csv`, `_info.json` depodaki sürümle (02fa5e2) birebir aynı (yalnız CRLF satır sonu). verify_numbers 457/0. Tekrarlanabilirlik kuralı kapandı.
 
 ### K69 — 28 Kas 2026: B3 ve B4 kapanışı (ön-kayıt 10:50)
 - **B3b eğim:** `surface_breakdown.py --slope` (istasyon pikseli DEM eğimi, 3 × 3 merkezî fark; tertiller <0,6° / 0,6–1,5° / ≥1,5°, 34/34/33
@@ -1488,7 +1490,7 @@ güncel komutlar §3. `task.md` ve `implementation_plan.md` silindi (K64). `note
       yayımlanınca oluşan **concept DOI**'yi makale, README, CITATION.cff, kapak mektupları ve release notlarına yaz (K44).
 - [x] ~~Revizyon (K44)~~ — R1–R20 ve P20 K45–K60'ta tamamlandı; ön-kayıt `docs/revizyon_onkayit.md`.
 - [x] ~~İkinci iç hakem turu: A1–A4, B1–B4', D1~~ — K66.
-- [x] ~~C1 IMS kar testi~~ — K68 (kural sağlandı). Kalan: `mtgclm` ortamında yeniden koşu (`python src/ims_snow_test.py --ims_dir F:/ims`).
+- [x] ~~C1 IMS kar testi~~ — K68 (kural sağlandı); `mtgclm` ortamında yeniden koşu 14 Ara'da yapıldı, çıktılar birebir aynı.
 - [x] ~~B4-S3 ek tohum koşusu~~ — K70 (sonuçlar değişmedi).
 - [x] ~~C1b koşusu~~ — K72 (belirsiz).
 - [ ] **Windows'ta:** `make_all.py` (Fig. 9 Arial), VM'de koşulan K66 analizlerini `mtgclm` ortamında yeniden koş, `build_docx.py --journal both`.
