@@ -138,6 +138,8 @@ MODULE_INFO = {
     "radar_mechanism": ("analiz", "Radar katkısının mekanizması: bulutlu raporlarda eko payı, eko var/yok yakalama, kaçırmalarda eko (K74)", None),
     "snow_signature_pixels": ("analiz", "C1b keşifsel: karlı piksellerde CLM–model anlaşmazlığının VIS/NIR kar imzası ve BT10.5 − T2m (K71)", None),
     "ims_snow_test": ("analiz", "C1: IMS 1 km kar analizinde karlı/karsız piksellerde kış gündüzü CLM − model (K68)", None),
+    "awos_leave_own_out": ("analiz", "R21: istasyonun kendi AWOS'u IDW'den çıkarılarak t2m/rh2m yeniden kurulur, kayıtlı ağırlıklarla tahmin (K76)", None),
+    "revision2_analyses": ("analiz", "R22–R27: istasyon uzaklığı, blok tamponu, istasyon-saat tek etiket, CV dış-kat ürün kıyası, zamansal uyum, IMS istasyon karı (K76)", None),
     "parallax_shift": ("analiz", "P10: paralaks kaydırmasının büyüklüğü (analitik, istasyonlar ve ızgara)", None),
     "summarize_scenes": ("analiz", "P4: sahne JSON'larından tutarlılık/faz/süre özeti (scenes_summary.csv)", None),
     "infer_scene": ("analiz", "P4: tek sahne tam harita çıkarımı (U-Net faz-hizalı / CNN kayan pencere), NetCDF+GeoTIFF+PNG, H5/preds tutarlılık testi", None),
