@@ -4,7 +4,7 @@ Bu dosya, Claude Code / Cowork oturumlarının projeyi sıfırdan anlamadan kald
 devam edebilmesi için tutulur. **Yeni bir karar alındığında (model seçimi, veri bölme,
 etiket politikası, eğitim komutu) bu dosyaya birkaç satır ekleyin.**
 
-Son güncelleme: 2026-12-14
+Son güncelleme: 2026-12-28
 
 ---
 
@@ -1230,6 +1230,33 @@ bulut yoğunluğunu da tutarlı sıraladığının dolaylı kanıtı.
   commit'lerde. Yerel main origin'in 9 commit önünde (push edilmemiş). Çözüm: commit + push, etiketi son commit'e taşı (`git tag -f v1.4`,
   `git push -f origin v1.4`), sürüm metnine `docs/release_notes_v1.4.md`'yi koy.
 
+### K76 — 25 Ara 2026: gayriresmî hakem raporu (18 Ara) — Katman 1 metin revizyonu, Katman 2 betikleri, ileriye dönük test ön kaydı
+- **Karar (kullanıcı):** gerçek gönderim ileriye dönük test (Tem–Kas 2026) olmadan; test ön kaydı gönderimden önce commit edilecek,
+  veri toplama sürecek. M6 için **seçenek b** (kendi AWOS'u dışarıda değerlendirme); danışman atıfları (Şeker Ertuğrul 2025, Dinsel 2026,
+  Karadağ 2018, Jama 2025) kalıyor ama alanı adıyla "bağlam" olarak (dayanak değil).
+- **Metin (Katman 1):** TAAC başlığı "Deep learning-based" çıktı → "… with machine learning trained on surface observations"; Öz/Sonuç
+  manşeti CV ortalaması 0,946 (0,931–0,959); "exceeds" → "agrees better with the (station-scale) reports"; NWC SAF "SEVIRI-based";
+  kar cümlesi kategorik değil, görülmemiş istasyon sayıları (192 rapor; CLM %92, NWC %20, model %10); R12 yeniden kalibrasyon
+  Bulgular §4.2'ye taşındı; 4.1 CV ile başlıyor; jitter'lı U-Net Tablo 3'te ve metinde; Tablo 4'te p < 0,001 ve BH hançeri (†);
+  §3.2 doğrulayıcı/keşifsel cümlesi + ön kayıt yolu + doğrulama kümesi bulutluluğu; IG taban çizgisi gerekçesi; METAR doğrulama saati
+  (:50 → sonraki saatin SYNOP'u); ürün zaman eşlemesi; radar (mavi kanal 0–192, 3,2 adım, QC yok); IDW (p 2, 8 komşu, 250 km);
+  Tablo 2 notu (1–4 okta yalnız görülmemiş haftalar); gözlemci tavanı 0,956 (tüm çiftler) / 0,971 (görülmemiş haftalar) + döngüsellik;
+  istasyonlar arası korelasyonun mekânsal olduğu; haritalar "gösterim"; sahne seçim ölçütleri; EarthCARE (Wehr 2023) + SEVIRI/AHI
+  maskeleri (Taravat 2015, Andreev 2025, Ojha 2023 — verified=no, \citeu); "per cent" → %; Fig. 3 "Medium-Flat" kaldırıldı;
+  Zenodo sürüm/kavram DOI'si (v1.4 kayıt sürümü, concept DOI en son sürüm); Sonuç operasyonel cümlesi daraltıldı. Kapak mektubu güncellendi.
+  **Güncelleme 28 Ara:** "dizgi betikleri depoda" cümlesi geri alındı — `paper/` ve `docs/paper/` .gitignore'da (K22); backmatter yine
+  "on request" diyor, ön kayıtlar `docs/revizyon_onkayit.md` ve `docs/onkayit_katman2.md` olarak anılıyor.
+- **Kaynakça:** Le Gléau, özel ad korumaları, eksik makale numaraları (Crossref: Mishra 428, Tian e2024JD041512, Xia 510, Yao 59,
+  Yoğun 157(10):685), USNIC yılı, EUMETSAT 0°, DOI'li kayıtlarda url kaldırıldı (55). Word: `build_docx.py` makro hatası
+  (\figfreq → "Fig. a") ve çift "References" düzeltildi; CSL rapor numarası ve misc yayıncı/sürüm/DOI yazıyor.
+- **Katman 2 (koşulmadı, kullanıcı makinesinde):** `src/awos_leave_own_out.py` (R21), `src/revision2_analyses.py` (R22–R27:
+  uzaklık, tampon, istasyon-saat, CV dış-kat ürün kıyası, zamansal uyum, IMS istasyon karı). Ön kayıt `docs/onkayit_katman2.md`,
+  ileriye dönük test `docs/onkayit_ileriye_donuk.md` — **koşudan / gönderimden önce commit**.
+- verify_numbers 464 / 0. Derlemeler `paper/build_20261225/`. Yedekler: `paper/_prev/*_20261225.tex`, `*.bak_20261225.*`.
+- **Açık (kullanıcı):** üç \todo (Tem–Kas 2025 boşluğunun nedeni; ileriye dönük ön kayıt commit'i; v1.4 etiketinin
+  `docs/revizyon_onkayit.md`'yi içeren commit'te olması — K75); 94 istasyonun neden örneksiz kaldığı (hakem küçük 1); CLM processing baseline sürümleri; satpy 0.48.0 DOI;
+  MAP Öz'ü güncellenmedi ("snow does not cause false detections" hâlâ orada); metin üçte bir kısaltma (M8) yapılmadı.
+
 ## 3. Komutlar
 
 ### 3.1 Veri hazırlama (yerel, tek seferlik) — sıra: aux → labels → splits → export
@@ -1423,6 +1450,10 @@ python src\analyze_preds.py --dir artifacts_v3 --out artifacts_v3/analysis --ref
 | `src/ref_rows_cache.py` | Tüm satırlar için CLM/NWC r30 önbelleği (`data/processed/ref_rows_all.npz`) — K66 |
 | `src/coverage_bias.py`, `src/removed_metar_profile.py`, `src/surface_breakdown.py` | B1 kapsama yanlılığı, B2 silinen METAR açıkları, B3 yükseklik/kıyı — K66 |
 | `src/ims_snow_test.py` | C1: IMS 1 km kar analizinde karlı/karsız piksellerde kış gündüzü CLM − model — K68 |
+| `src/awos_leave_own_out.py` | R21: kendi AWOS'u (aynı wmoid + 3 km) IDW'den çıkarılmış t2m/rh2m ile B_full/C_t2m tahmini, iki güvenlik kontrolü → `analysis/awos_leave_own_out.csv` — K76 |
+| `src/revision2_analyses.py` | R22–R27: `--task distance/buffer/onehour/oof/temporal/ims/all` → `station_distance*.csv`, `block_buffer.csv`, `one_label_per_hour.csv`, `products_cv_oof.csv`, `temporal_agreement.csv`, `ims_station_snow.csv` — K76 |
+| `docs/onkayit_katman2.md`, `docs/onkayit_ileriye_donuk.md` | Katman 2 (R21–R27) ve Tem–Kas 2026 ileriye dönük test ön kayıtları; koşudan / gönderimden önce commit — K76 |
+| `paper/build_20261225/` | K76 sonrası TAAC/MAP PDF + Word derlemeleri (depo dışı) — K76 |
 | `paper/tools/build_docx.py` | LaTeX → Word (.docx), Mendeley atıf alanlarıyla; TAAC/MAP ana metin + ESM (paper/ depoda değil) — K55 |
 | `src/test_center_jitter.py` | P20 jitter birim testleri + P20 öncesi kodla bit bit eşitlik (mini H5) — K46 |
 | `src/train.py`, `src/train_unet.py` | Eğitim; `--h5 --split --aux --aux_channels --seed --epochs --limit_batches --results --outdir --model` + K16: `--loader --mem_splits --cache_dir --threads --no_deterministic --no_last_preds` |
@@ -1494,6 +1525,12 @@ güncel komutlar §3. `task.md` ve `implementation_plan.md` silindi (K64). `note
 - [x] ~~B4-S3 ek tohum koşusu~~ — K70 (sonuçlar değişmedi).
 - [x] ~~C1b koşusu~~ — K72 (belirsiz).
 - [ ] **Windows'ta:** `make_all.py` (Fig. 9 Arial), VM'de koşulan K66 analizlerini `mtgclm` ortamında yeniden koş, `build_docx.py --journal both`.
+- [x] ~~Gayriresmî hakem raporu (18 Ara) Katman 1 metin revizyonu~~ — K76.
+- [ ] **Ön kayıtları commit et** (`docs/onkayit_katman2.md`, `docs/onkayit_ileriye_donuk.md`; SHA-256 listesini doldur) — K76.
+- [ ] **Katman 2'yi koş:** `python src/awos_leave_own_out.py --h5 C:/mtg/mtg_train_v2.h5 --threads 12`; `python src/revision2_analyses.py --task all --ims_dir F:/ims`; sonuçları ön-kayıtlı kurallara göre metne işle — K76.
+- [ ] Üç `\todo` (Tem–Kas 2025 nedeni, ileriye dönük ön kayıt, v1.4 etiketi); 94 örneksiz istasyonun nedeni; CLM processing baseline sürümleri; satpy 0.48.0 DOI; radar ölçeğinin dBZ karşılığı (MGM) — K76.
+- [ ] MAP Öz'ünü TAAC çerçevesine getir; metni ~üçte bir kısalt (M8); Fig. 6c yükseklik bantlarını 500 m'ye çek — K76.
+- [ ] İleriye dönük test Tem–Kas 2026 (her üç günden biri, önce Tem–Ağu) — K76.
 - [ ] **Kullanıcının işleri (D2–D9):** refs.bib `verified` denetimi, YZ beyanı (sürüm + tarih), sahiplenme turu, YZ'siz özet, 15 soru, benzerlik taraması, bağımsız sayı doğrulaması, prova.
 - [x] ~~`task.md`'yi v2 fazlarıyla güncelle~~ — dosya silindi; açık işler yalnız bu listede (K64).
 - [x] ~~Makale limitations~~ — 05_discussion Sınırlılıklar alt bölümünde yazıldı (K35, K57).
