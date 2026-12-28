@@ -124,7 +124,7 @@
     <div class="stat"><div class="n">16+1+5<small> kanal</small></div><div class="l">FCI + radar + yardımcı (toplam 22)</div></div>
     <div class="stat"><div class="n">~400<small> bin</small></div><div class="l">etiketli yama (33×33 piksel)</div></div>
     <div class="stat"><div class="n">132</div><div class="l">yer istasyonu</div></div>
-    <div class="stat"><div class="n">~0,96</div><div class="l">test BalAcc, tüm modeller (v3, görülmemiş haftalar)</div></div>
+    <div class="stat"><div class="n">0,946</div><div class="l">CV ort. BalAcc (0,931–0,959); tek bölme 0,956 görülmemiş haftalar</div></div>
     <div class="stat"><div class="n">15</div><div class="l">ay veri (Mar 2025 – Haz 2026)</div></div>
   </div>
 </header>
@@ -295,6 +295,8 @@
         <div class="it"><div class="k">K63–65 · 26–27 Kas</div><div class="t">Veri paylaşımı, depo temizliği, doğu radarı</div><div class="d">Zenodo v1.3 (satır dizini; FCI ve MGM verisi yok); v1 artıkları arşive; doğu yaylalarında radarın katkısı yok (+0,0005 [−0,0027, +0,0036]).</div></div>
         <div class="it warn"><div class="k">K66 · 27 Kas</div><div class="t">İkinci iç hakem turu</div><div class="d">TAAC başlığından “fusion” çıktı (radar ve yüzey alanları görülmemiş haftalarda katkı vermiyor); Öz'de CV aralığı önce, r = 0,96 görülmemiş istasyonlarda; test maruziyeti tablosu; Fig. 9f eşik duyarlılığı (harita farkı keşifsel); tohum-iç içe bootstrap (GA medyan ×1,2); kapsama, silinen METAR açıkları (%36 ürünce bulutlu), yükseklik kırılımı (CLM ≥1500 m 0,787).</div></div>
         <div class="it"><div class="k">K67–68 · 27–28 Kas</div><div class="t">Kalan iç tur maddeleri, IMS kar testi</div><div class="d">Eşleştirme tablosu, hiperparametre/eşik/paralaks cümleleri. Bağımsız IMS 1 km kar analizinde kış gündüzü CLM − model farkı karlı piksellerde +0,237, karsızda +0,025 (fark +0,212 [+0,155, +0,271]) → ön-kayıtlı kural sağlandı.</div></div>
+        <div class="it"><div class="k">K69–75 · 28 Kas – 3 Ara</div><div class="t">Eğim/arazi kırılımı, 7 tohum, piksel kar imzası, Zenodo v1.4</div><div class="d">Eğim etkisi yok; 7 tohumla AWOS katkısı görülmemiş istasyonlarda +0,0036 [+0,0008, +0,0065], radar katkısı nominal; piksel kar imzası belirsiz (K72); Zenodo v1.4 (10.5281/zenodo.24785858), GitHub v1.4 etiketi yanlış commit'te.</div></div>
+        <div class="it"><div class="k">K76 · 25 Ara</div><div class="t">Gayriresmî hakem raporu → metin revizyonu, Katman 2 betikleri</div><div class="d">Başlıkta "deep learning" çıktı; manşet CV 0,946; "exceeds" yerine "istasyon raporlarıyla daha iyi uyum"; kar cümlesi sayıyla (görülmemiş istasyon ≥1500 m kış: CLM %92, NWC %20, model %10); kaynakça ve Word hataları düzeltildi. Gönderim ileriye dönük test olmadan; Tem–Kas 2026 testi ön kaydedilecek. Kendi AWOS'u dışarıda değerlendirme (R21) ve R22–R27 betikleri hazır, koşulmadı.</div></div>
       </div>
     </div>
   </div>
@@ -341,7 +343,10 @@
     <div class="card">
       <h3>Gönderimden önce</h3>
       <ul class="lst">
-        <li>Zenodo v1.3: FCI yamaları yerine satır dizini (EUMETSAT politikası); v1.2'deki örneklemin kaldırılması için Zenodo desteğine yaz</li>
+        <li>Ön kayıtları commit et: docs/onkayit_katman2.md, docs/onkayit_ileriye_donuk.md (+ SHA-256 listesi)</li>
+        <li>Katman 2'yi koş: src/awos_leave_own_out.py (R21), src/revision2_analyses.py (R22–R27); sonuçları metne işle</li>
+        <li>Üç \todo: Tem–Kas 2025 boşluğunun nedeni, ileriye dönük ön kayıt, v1.4 etiketi; 94 örneksiz istasyonun nedeni</li>
+        <li>MAP Öz'ünü güncelle; metni ~üçte bir kısalt (M8)</li>
         <li>Word'de Mendeley atıflarını düz metne çevir (TAAC: alan kodu kullanılmaz)</li>
         <li>Benzerlik raporu (E5) ve danışmana son okuma</li>
       </ul>
@@ -349,6 +354,7 @@
     <div class="card">
       <h3>Sonra</h3>
       <ul class="lst">
+        <li>İleriye dönük test Tem–Kas 2026 (her üç günden biri; önce Tem–Ağu) — olası revizyon yanıtı</li>
         <li>MGM'den kullanım izni yazısı (yeniden dağıtım istenmiyor; K63)</li>
         <li>Hakem yanıtları: docs/paper/revizyon_soru_cevap_2026-11-24.md</li>
         <li>Piksel düzeyinde kar denetimi (FCI H43) — gelecek çalışma</li>
@@ -363,7 +369,7 @@
 </section>
 
 <footer>
-  MTGCLM proje infografiği · güncelleme: <b>28 Kasım 2026</b> · Bu sayfa projedeki her anlamlı değişiklikte güncellenir.
+  MTGCLM proje infografiği · güncelleme: <b>28 Aralık 2026</b> · Bu sayfa projedeki her anlamlı değişiklikte güncellenir.
   Sayılar <code>artifacts_v3/analysis/analysis.md</code>, <code>artifacts/summary.md</code>, <code>artifacts/clm_on_splits.json</code> ve <code>artifacts/nwc_metar_on_splits.json</code>’dan türetilmiştir.
 </footer>
 
