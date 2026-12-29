@@ -1298,6 +1298,19 @@ bulut yoğunluğunu da tutarlı sıraladığının dolaylı kanıtı.
 - **M8:** TAAC araştırma makalesi sınırı 100.000 karakter (öz, tablo, altyazı, kaynaklar dâhil). Makale sınırı ~3.000 aşıyor → üçte bir kısaltma
   zorunlu değil, ~88–92 bine sınırlı kısaltma önerildi (kullanıcı onayı bekliyor). Arşivdeki TAAC makaleleri ~54–108 bin.
 
+### K80 — 29 Ara 2026 akşam: IMS'in güvenilirliği (keşifsel) ve metin kısaltması (TAAC 103.309 → 90.532 karakter)
+- **IMS de hatalı bir ürün** (kullanıcının sorusu). Sönmez vd. 2014 (IJC 34:2349, tam metin okundu; `Sonmez2014`, verified): IMS 4 km, 219 istasyon,
+  Türkiye POD %73,6 / FAR %25,1; Doğu Anadolu kışı %87,7 / %17,4. Kullandığımız 1 km sürüm değil.
+- **`src/ims_fci_check.py`** → `analysis/ims_fci_check.csv` (ön kayıtsız, model kullanmaz): 8.093 açık kış gündüzü SYNOP raporunda FCI kar imzası olan
+  piksellerin %96'sı IMS'te karlı; IMS karlı piksellerin yalnız %56'sında imza var (≥1500 m %78; orman/parçalı kar da olabilir). ≥1000 m CLM r30
+  "bulutlu": ikisi de kar %97, yalnız IMS %60, ikisi de değil %15 → IMS'in fazla karı C1 (K68) farkını şişirmiyor, sulandırıyor. Bulut altında
+  sınanamaz. VM'de koşuldu → `mtgclm`'de bir kez yeniden koşulmalı.
+- **Metin:** IMS için "independent" → "separate"; fullmap.tex'e hata oranı + kontrol; Tab. S18'e alt bölüm; en doğrudan kanıt gözlemci raporları.
+- **Kısaltma (M8, kullanıcı onayı):** ana metin 67,8 → 54,9 bin; TAAC toplam 90.532, MAP 93.721; öz 247 / 247 kelime. Ek tablolarda zaten bulunan
+  ayrıntılar, tekrar eden sayılar ve Tartışma'daki yinelemeler çıktı; ön kayıtların istediği cümleler (tamponlu 0,948, istasyon ağırlığı,
+  "inconclusive", keşifsel ibareleri) kaldı. Ek tablo numaraları ilk atıf sırasına göre yeniden (kar/VZA S16, IMS S18, kalibre referans S14).
+  verify_numbers 403 / 0; TAAC 34 + 18, MAP 35 + 17 sayfa; yedekler `paper/_prev/*_20261229c.*`, PDF `paper/build_20261229b/`.
+
 ## 3. Komutlar
 
 ### 3.1 Veri hazırlama (yerel, tek seferlik) — sıra: aux → labels → splits → export
@@ -1465,6 +1478,7 @@ python src\analyze_preds.py --dir artifacts_v3 --out artifacts_v3/analysis --ref
 | `src/error_analysis.py` | P8 hata analizi: gece, nem, NWC sınıfı, okta, kar (K33) |
 | `src/predict_rows.py` | Kayıtlı v3 ağırlıklarıyla H5 satırlarına tahmin (P9 keep ekleri; güvenlik kontrollü) (K34) |
 | `src/label_sensitivity.py` | P9 etiket tanımı duyarlılığı (verify / keep / 0–≥1 okta) (K34) |
+| `src/ims_fci_check.py` | IMS kar analizi ↔ FCI kar imzası, açık kış gündüzü raporlarında (keşifsel) — K80 |
 | `src/station_counts.py` | Etiket kaynağı istasyon sayıları: 179 tekil, listede 132 — K79 |
 | `src/parallax_shift.py` | P10 paralaks kaydırması (istasyon × CTH, ızgara 6 km) (K34) |
 | `src/summarize_scenes.py` | Sahne JSON'ları → `scenes_summary.csv` (tutarlılık, faz deseni, süre; torch gerekmez) |
@@ -1574,7 +1588,7 @@ güncel komutlar §3. `task.md` ve `implementation_plan.md` silindi (K64). `note
 - [x] ~~R22–R27'yi `mtgclm` ortamında yeniden koş ve CSV'leri karşılaştır~~ — K78 (aynı).
 - [x] ~~`mtgclm` ortamında MKL/BLAS sorununu onar~~ — numpy matris çarpımı ve corrcoef artık çalışıyor (29 Ara, K78). _Eski metin:_ `python src/awos_leave_own_out.py --h5 C:/mtg/mtg_train_v2.h5 --threads 12`; `python src/revision2_analyses.py --task all --ims_dir F:/ims`; sonuçları ön-kayıtlı kurallara göre metne işle — K76.
 - [ ] (İlk ikisi, istasyon sayısı ve radar ölçeği tamam, K79; kalan: yeni sürüm v1.5 + DOI, CLM sürümü, satpy DOI) Üç `\todo` (Tem–Kas 2025 nedeni, ileriye dönük ön kayıt, v1.4 etiketi); 94 örneksiz istasyonun nedeni; CLM processing baseline sürümleri; satpy 0.48.0 DOI; radar ölçeğinin dBZ karşılığı (MGM) — K76.
-- [ ] (MAP Öz'ü tamam, K78) Metni ~üçte bir kısalt (M8); Fig. 6c yükseklik bantlarını 500 m'ye çek — K76.
+- [ ] (MAP Öz'ü tamam, K78; kısaltma tamam, K80) ~~Metni ~üçte bir kısalt (M8)~~; Fig. 6c yükseklik bantlarını 500 m'ye çek — K76.
 - [ ] İleriye dönük test Tem–Kas 2026 (her üç günden biri, önce Tem–Ağu) — K76.
 - [ ] **Kullanıcının işleri (D2–D9):** refs.bib `verified` denetimi, YZ beyanı (sürüm + tarih), sahiplenme turu, YZ'siz özet, 15 soru, benzerlik taraması, bağımsız sayı doğrulaması, prova.
 - [x] ~~`task.md`'yi v2 fazlarıyla güncelle~~ — dosya silindi; açık işler yalnız bu listede (K64).
