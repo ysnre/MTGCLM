@@ -1,0 +1,9 @@
+olcu,deger,aciklama
+synop,146,bulut miktarı geçerli SYNOP istasyonu
+metar,77,bulut miktarı geçerli METAR istasyonu
+synop_ve_metar,44,ikisini de veren
+tekil,179,tekil istasyon (birleşim)
+listede,132,station_list.csv içinde koordinatı olan
+listede_degil,47,"listede olmayan, eşleştirilemeyen"
+ornekli,132,kompakt H5'te örneği olan
+listede_ama_orneksiz,0,0 olmalı
