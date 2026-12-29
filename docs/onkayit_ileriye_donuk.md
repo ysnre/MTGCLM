@@ -4,7 +4,8 @@
 > Mümkünse aynı anda Zenodo'ya ya da OSF'ye de yükleyin ve bağlantıyı makaledeki Sınırlılıklar cümlesine ekleyin.
 
 ## 1. Dondurulan bileşenler
-- Modeller: `artifacts_v3/checkpoints/` içindeki B_full, A_sat, A_norad, C_noawos, D_unet_jit (s1–s3) ve hgb_aux ağırlıkları.
+- Modeller: `artifacts_v3/checkpoints/` içindeki B_full, B_norad, A_sat, A_norad, C_noawos, D_unet_jit (s1–s3) ağırlıkları
+  (~~ve hgb_aux~~: 29 Ara 2026'da listeden çıkarıldı, B_norad eklendi; gerekçe §5).
   Gönderim öncesi her dosyanın SHA-256 değeri bu bölüme yazılır: `python -c "import hashlib,glob; ..."` (liste aşağıya eklenecek).
 - Karar eşiği 0,5; ürün r30 eşikleri FCI CLM 0,45, NWC SAF CT 0,50 (ana bölmenin train'i).
 - Etiket politikası: verify (0 okta açık, ≥ 5 okta bulutlu, 1–4 okta dışarıda, 9 okta RH ≥ %90 bulutlu; METAR açık yalnız aynı
@@ -57,6 +58,6 @@ c84372d4b472330f603413ddc7475d8c88da58a9c035d41109b59c7f03722fb8  best_model_D_u
 
 - **B_norad (29 Ara 2026 eki):** §3'ün 3. ölçüsü (B_full − B_norad) bu modeli kullanıyor, ama §1'deki listede unutulmuştu; veri işlenmeden önce
   eklendi.
-- **hgb_aux — AÇIK:** HGB modeli diske hiç kaydedilmedi (`baselines.py` yalnız tahminleri yazar), bu yüzden özeti alınamadı. Birincil ölçülerin
-  hiçbirinde kullanılmıyor. Ya aynı tohum ve sürümle yeniden kurulup kayıtlı tahminlerle birebirliği gösterildikten sonra özeti buraya
-  eklenir ya da dondurulan listeden çıkarılır; karar gönderimden önce buraya tarihle yazılır.
+- **hgb_aux listeden çıkarıldı (29 Ara 2026, veri işlenmeden önce):** HGB modeli diske hiç kaydedilmedi (`baselines.py` yalnız tahminleri
+  yazar), bu yüzden dondurulduğu kanıtlanamaz. §3'teki birincil ölçülerin hiçbirinde kullanılmıyor; ölçüler ve karar kuralları değişmedi.
+  İleride yeniden kurulup bu veride değerlendirilirse sonucu "keşifsel" yazılır.
