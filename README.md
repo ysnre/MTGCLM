@@ -160,6 +160,8 @@ yollar depo köküne göredir):
 | Radar katkısının mekanizması: istasyon pikselinde eko ve bulut yakalama (betimsel) | `python src/radar_mechanism.py --dir artifacts_v3` | `analysis/radar_mechanism.csv` |
 | Keşifsel: karlı piksellerde CLM–model anlaşmazlığının fiziksel imzası (C1b; ham FCI sahneleri gerekir) | `python src/snow_signature_pixels.py --h5 <h5> --nc_dir <sahne klasörü>` | `analysis/snow_signature_pixels.csv` |
 | IMS 1 km kar analiziyle kış gündüzü CLM − model (C1; IMS G02156 dosyaları ayrıca indirilir) | `python src/ims_snow_test.py --ims_dir <ims klasörü>` | `analysis/ims_snow_test.csv`, `_months.csv` |
+| Kendi AWOS'u dışarıda (R21; ön kayıt `docs/onkayit_katman2.md`) | `python src/awos_leave_own_out.py --h5 <h5>` | `analysis/awos_leave_own_out.csv` |
+| Uzaklık, blok tamponu, istasyon-saat, 183 günde ürün kıyası, zamansal uyum, istasyonda IMS karı (R22–R27) | `python src/revision2_analyses.py --task all --ims_dir <ims klasörü>` (önce `ref_rows_cache.py`) | `analysis/station_distance*.csv`, `block_buffer.csv`, `one_label_per_hour.csv`, `products_cv_oof.csv`, `temporal_agreement.csv`, `ims_station_snow.csv` |
 | Bulut sıklığı duyarlılığı (R10) | `python src/cloud_freq_sensitivity.py` | `climatology/cloud_freq_sensitivity.csv` |
 
 R9 ve R18 ham AWOS dosyasını (`data/raw_awos_observation/`) okur; ilk koşu istasyon kayıt sayılarını
