@@ -1,8 +1,8 @@
 # MTGCLM — Meteosat Third Generation ile Türkiye üzerinde bulut maskeleme
 
 MTG-I1 FCI'ın 16 spektral kanalı, TMM C-bandı radar kompozitleri ve yer gözlemlerini birleştirerek
-Türkiye üzerinde bulut varlığını tahmin eden derin öğrenme hattı. Etiketler 147 insanlı sinoptik
-istasyon ve 79 havaalanı (METAR) gözleminden; yardımcı meteorolojik alanlar 1982 otomatik
+Türkiye üzerinde bulut varlığını tahmin eden derin öğrenme hattı. Etiketler 146 insanlı sinoptik
+istasyon ve 77 havaalanı (METAR) gözleminden; yardımcı meteorolojik alanlar 1982 otomatik
 gözlem istasyonundan (AWOS) enterpolasyonla üretilir.
 
 > Durum: v3 sonuçları tamamlandı (`artifacts_v3/`). Komutlar ve kararlar için `CLAUDE.md` (§3 Komutlar, §2 karar günlüğü).
@@ -38,7 +38,7 @@ Python 3.10+, PyTorch 2.x. GPU zorunlu değil ama eğitim için önerilir (T4 ü
 |---|---|---|---|
 | EUMETSAT MTG-I1 FCI | 16 kanal, Türkiye kesiti 800×1000 (0,02°×0,01°) | Mar–Nis 2025, Ara 2025–Haz 2026 | EUMETSAT Data Store (ücretsiz kayıt) |
 | TMM C-bandı radar | 19 radar, PPI yansıtırlık (dBZ), 5 dk | aynı | Meteoroloji Genel Müdürlüğü |
-| SYNOP + METAR | `cloud_coverage` (okta), 226 istasyon | aynı | Meteoroloji Genel Müdürlüğü |
+| SYNOP + METAR | `cloud_coverage` (okta), 179 istasyon; koordinatı listede olan 132'si kullanılır | aynı | Meteoroloji Genel Müdürlüğü |
 | AWOS | 10 dk sıcaklık ve bağıl nem, 1982 istasyon | aynı | Meteoroloji Genel Müdürlüğü |
 | DEM | Yükseklik, grid'e örneklenmiş | — | Copernicus DEM GLO-90 (açık) |
 
@@ -161,6 +161,7 @@ yollar depo köküne göredir):
 | Keşifsel: karlı piksellerde CLM–model anlaşmazlığının fiziksel imzası (C1b; ham FCI sahneleri gerekir) | `python src/snow_signature_pixels.py --h5 <h5> --nc_dir <sahne klasörü>` | `analysis/snow_signature_pixels.csv` |
 | IMS 1 km kar analiziyle kış gündüzü CLM − model (C1; IMS G02156 dosyaları ayrıca indirilir) | `python src/ims_snow_test.py --ims_dir <ims klasörü>` | `analysis/ims_snow_test.csv`, `_months.csv` |
 | Kendi AWOS'u dışarıda (R21; ön kayıt `docs/onkayit_katman2.md`) | `python src/awos_leave_own_out.py --h5 <h5>` | `analysis/awos_leave_own_out.csv` |
+| Etiket istasyonu sayıları (179 → 132) | `python src/station_counts.py` | `analysis/station_counts.csv` |
 | Uzaklık, blok tamponu, istasyon-saat, 183 günde ürün kıyası, zamansal uyum, istasyonda IMS karı (R22–R27) | `python src/revision2_analyses.py --task all --ims_dir <ims klasörü>` (önce `ref_rows_cache.py`) | `analysis/station_distance*.csv`, `block_buffer.csv`, `one_label_per_hour.csv`, `products_cv_oof.csv`, `temporal_agreement.csv`, `ims_station_snow.csv` |
 | Bulut sıklığı duyarlılığı (R10) | `python src/cloud_freq_sensitivity.py` | `climatology/cloud_freq_sensitivity.csv` |
 
