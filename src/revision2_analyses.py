@@ -23,7 +23,6 @@ bir kısmı CV test katlarında da yer alır (eşik tek bir sayı, etkisi küç�
     python src/revision2_analyses.py --task ims --ims_dir F:/ims
 """
 import argparse
-import datetime as dt
 import os
 import sys
 
@@ -37,6 +36,7 @@ from analyze_preds import (BLOCK, aligned, balacc_from, block_counts, boot_weigh
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SETS = ("test_time", "test_station", "test_both")
 MODELS = ("B_full", "A_sat", "A_norad", "D_unet_jit", "hgb_aux")
+TABLE3 = MODELS + ("B_norad", "C_noawos", "C_t2m", "D_unet", "RESNET", "RESNET_CIFAR", "rf_aux", "logreg_aux")  # R24 sütunu
 R_EARTH = 6371.0
 PATCH_EW, PATCH_NS = 57.0, 37.0          # km (dataset_facts patch_km_ew / patch_km_ns)
 
@@ -104,10 +104,18 @@ class Ctx:
         return rr[o], pp[o]
 
     def refs(self, rows):
-        if self._refs is None:
+        # ref_rows_all.npz (src/ref_rows_cache.py): aynı kural ve aynı train eşikleri; kapsadığı satırlarda yeniden hesap gerekmez
+        if self._refs is None and os.path.exists(self.a.ref_cache):
+            z = np.load(self.a.ref_cache)
+            if len(z["CLM_r30"]) == len(self.meta) and np.isin(rows, z["rows"]).all():
+                self._refs = {k: z[k] for k in ("CLM_merkez", "CLM_r30", "NWC_merkez", "NWC_r30")}
+                self._ref_rows = z["rows"]
+                print(f"  ürün değerleri önbellekten: {self.a.ref_cache}")
+        if self._refs is None or not np.isin(rows, self._ref_rows).all():
             allr = np.unique(np.concatenate([self.sp[s] for s in SETS] + [rows]))
             self._refs, self.ref_info = reference_preds(self.meta, _Split(train=self.sp["train"], test_time=allr),
                                                         self.a.clm_dir, self.a.nwc_dir)
+            self._ref_rows = allr
         return self._refs
 
     def ba_boot(self, plist, y, codes, nb, W, w=None):
@@ -162,7 +170,7 @@ def task_distance(c):
             pl = c.preds(e, s, rows)
             if not pl:
                 continue
-            rho, prho = spearmanr(D["en_yakın_eğitim_km"], D[f"{e}_BalAcc"])
+            rho, prho = spearmanr(D["en_yakın_eğitim_km"], D[f"{e}_BalAcc"], nan_policy="omit")
             res = {}
             for g in range(3):
                 mm = g_row == g
@@ -186,7 +194,7 @@ def task_distance(c):
 # ----------------------------------------------------------------------------- M2 tampon
 def task_buffer(c):
     m, sp = c.meta, c.sp
-    tr_days = np.array(sorted(pd.to_datetime(np.unique(m.day.values[sp["train"]]), format="%Y%m%d")))
+    tr_days = np.sort(pd.to_datetime(pd.unique(m.day.values[sp["train"]]), format="%Y%m%d").values)
     rows = np.sort(sp["test_time"]); y = m.label.values[rows]; rows, y = rows[y >= 0], y[y >= 0]
     days = pd.to_datetime(m.day.values[rows], format="%Y%m%d").values
     ud = np.unique(days)
@@ -234,7 +242,7 @@ def task_onehour(c):
         codes, uni = pd.factorize(m[BLOCK[s]].values[rows])
         W = boot_weights(len(uni), c.a.boot, c.rng)
         ck, uk = pd.factorize(m[BLOCK[s]].values[rows][kmask]); Wk = boot_weights(len(uk), c.a.boot, c.rng)
-        for e in MODELS:
+        for e in TABLE3:
             pl = c.preds(e, s, rows)
             if not pl:
                 continue
@@ -267,6 +275,9 @@ def strata(m, rows):
     for v in ("<500 m", "500–1000 m", "1000–1500 m", "≥1500 m"):
         S[("yükseklik", v)] = el == v
     S[("kış gündüzü", "≥1500 m")] = winter & (illum == "gündüz") & (m.elev.values[rows] >= 1500)
+    for a in ("gündüz", "alacakaranlık", "gece"):
+        for b in ("<500 m", "500–1000 m", "1000–1500 m", "≥1500 m"):
+            S[("aydınlanma × yükseklik", f"{a} / {b}")] = (illum == a) & (el == b)
     return S
 
 
@@ -329,11 +340,12 @@ def task_temporal(c):
         r_all = np.corrcoef(g.obs_a, g.pr_a)[0, 1]
         per = g.groupby("w").apply(lambda x: np.corrcoef(x.obs, x.pr)[0, 1] if x.obs.std() > 0 else np.nan)
         # istasyon blokları bootstrap (anomali korelasyonu)
-        ws = g.w.unique(); bs = []
-        for _ in range(c.a.boot):
-            pick = c.rng.choice(ws, len(ws))
-            gg = pd.concat([g[g.w == w_] for w_ in pick])
-            bs.append(np.corrcoef(gg.obs_a, gg.pr_a)[0, 1])
+        # (istasyon başına yeterli istatistikler; pd.concat döngüsüyle aynı sonuç, çok daha hızlı)
+        wi, ws = pd.factorize(g.w)
+        o_, q_ = g.obs_a.values, g.pr_a.values
+        S = np.stack([np.bincount(wi, weights=v_, minlength=len(ws)) for v_ in (np.ones(len(g)), o_, q_, o_ * o_, q_ * q_, o_ * q_)], 1)
+        n_, so, sq, soo, sqq, soq = (boot_weights(len(ws), c.a.boot, c.rng) @ S).T
+        bs = (n_ * soq - so * sq) / np.sqrt((n_ * soo - so ** 2) * (n_ * sqq - sq ** 2))
         lo_, hi_ = np.percentile(bs, [2.5, 97.5])
         out.append({"ürün": name, "ölçü": "istasyon-ay anomali korelasyonu", "değer": r_all, "GA_alt": lo_, "GA_üst": hi_,
                     "istasyon": len(ws), "istasyon_ay": len(g)})
@@ -377,7 +389,7 @@ def task_ims(c):
             pp = pp[sel]
         days = pd.to_datetime(m.day.values[rows], format="%Y%m%d")
         cls = np.zeros(len(rows), np.uint8)
-        for d in np.unique(days):
+        for d in days.unique():
             I = ims_day(d.date(), c.a.ims_dir, c.a.ims_cache, col, rb)
             if I is None:
                 continue
@@ -440,6 +452,7 @@ def main():
     ap.add_argument("--split", default=os.path.join(ROOT, "splits/split_v2_verify.npz"))
     ap.add_argument("--clm_dir", default=os.path.join(ROOT, "data/processed/clm_station"))
     ap.add_argument("--nwc_dir", default=os.path.join(ROOT, "data/processed/nwcsaf_station"))
+    ap.add_argument("--ref_cache", default=os.path.join(ROOT, "data/processed/ref_rows_all.npz"))
     ap.add_argument("--ims_dir", default="F:/ims")
     ap.add_argument("--ims_index", default=os.path.join(ROOT, "data/processed/ims_index_800x1000.npz"))
     ap.add_argument("--ims_cache", default=os.path.join(ROOT, "data/processed/ims_1km"))
@@ -451,6 +464,7 @@ def main():
     tasks = ["distance", "buffer", "onehour", "oof", "temporal", "ims"] if a.task == "all" else [a.task]
     for t in tasks:
         print(f"\n=== {t} ===", flush=True)
+        c.rng = np.random.default_rng(a.seed)          # görev başına: --task all ile tek tek koşu aynı sayıları verir
         globals()[f"task_{t}"](c)
 
 
