@@ -52,4 +52,12 @@
   karsız yerdekinden farklı değil (… / …), CLM … " cümlesi; değilse oranlar ve fark sayıyla, kategorik kar cümlesi kullanılmaz.
 
 ## Ek — sonradan yapılan değişiklikler
-(boş)
+- **29 Ara 2026 (R22–R27 koşusu):** kurallar, ölçüler, eşikler, B ve tohum değişmedi. Betikte yalnız uygulama düzeltmeleri yapıldı: gün farkında
+  tarih türü (`buffer`), IMS gününün türü (`ims`), tek sınıflı istasyonda Spearman'ın NaN vermesi (`distance`, test_both), ürün değerlerinin
+  aynı kurala göre üretilmiş önbellekten okunması, istasyon bloklu bootstrap'ın vektörleştirilmesi (`temporal`), tohumun her görevde 0'dan başlaması.
+- **Kapsam ekleri (karar kuralına girmez):** R24 sütunu Tablo 3'ün bütün modelleri için hesaplandı (kural listesindeki dört modelin üçünde
+  |Δ| > 0,005); R25'e metinde istenen aydınlanma × yükseklik çapraz tabakaları eklendi.
+- **Yorum notu, R23:** kural 1 ve 2 günlük tampona ayrı ayrı uygulandı; 1 gün sıfırı içeriyor, 2 gün kıl payı dışlıyor (alt sınır tohuma göre
+  −0,00001 … +0,0003). Sonucu "sınırda" diye yazıp kuralın sıkı dalını (tamponlu skor Öz'de) uyguladık.
+- **Yorum notu, R27:** tüm yüksekliklerde karlı oran karsızın GA'sı içinde; ≥ 1500 m'de GA'nın altında (karda daha az yanlış alarm) → bu
+  tabakada yalnız oranlar yazıldı, kategorik cümle yok.
