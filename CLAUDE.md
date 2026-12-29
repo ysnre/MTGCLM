@@ -36,7 +36,7 @@ MTG (Meteosat Third Generation) FCI uydu verisi + TMM C-bandı radar + yer gözl
 - Radar PNG'lerinde dBZ değeri **mavi kanala** yazılı.
 - AWOS `SAAT` alanı **UTC**; `DAKIKA_BASLANGICI` 10 dk periyodun **başlangıcı**.
 - METAR `BKN` → 5 okta.
-- Etiket kaynağı: 147 insanlı sinoptik istasyon + 79 havaalanı (METAR). Yardımcı alanlar
+- Etiket kaynağı: 146 SYNOP istasyonu + 77 havaalanı (METAR), 44'ü ortak → 179 tekil istasyon (K79; eski "147 + 79 = 226" yanlıştı). Yardımcı alanlar
   1982 otomatik istasyondan (AWOS) IDW ile. **Kompakt H5'te örneği olan istasyon: 132** (90 yalnız SYNOP + 42 METAR'lı
   havalimanı; K14, K21) — makaledeki sayı budur.
 - DEM: **gerçek Copernicus GLO-90** verisiyle üretildi → `data/dem_800x1000.npy` (artık IDW
@@ -1284,6 +1284,20 @@ bulut yoğunluğunu da tutarlı sıraladığının dolaylı kanıtı.
 - **MAP Öz'ü** TAAC çerçevesine getirildi ("agree better", kar cümlesi sayıyla). `docs/onkayit_ileriye_donuk.md` §5: 18 ağırlığın SHA-256'sı, B_norad
   eklendi; hgb_aux modeli diske hiç kaydedilmemiş → **listeden çıkarıldı** (kullanıcı, 29 Ara). verify_numbers 520 / 0.
 
+### K79 — 29 Ara 2026: istasyon sayısı düzeltmesi, radar ölçeği, v1.4 denetimi, TAAC uzunluk sınırı
+- **"147 + 79 = 226 istasyon" yanlıştı.** `src/station_counts.py` (→ `analysis/station_counts.csv`): bulut miktarı geçerli 146 SYNOP + 77 METAR,
+  44'ü ortak → **179 tekil istasyon**; `station_list.csv` ile inner birleştirme (`process_awos_pipeline_large.py`) nedeniyle koordinatı listede
+  olan **132**'si kullanılıyor (listede olup örneksiz kalan 0; listede olmayan 47). Makale §2.4 ve README düzeltildi; K14'teki "226" ve "94 örneksiz" eskidi.
+- **Radar ölçeği:** görüntüler 0–80 dBZ (kullanıcı). 3,2'lik adım = 256/80 → 1 dBZ; 192 = 60 dBZ, 32 = 10 dBZ, 128 = 40 dBZ (K28 notu doğru).
+  Doğrusallık adım değerinden çıkarım; MGM belgesiyle teyit edilmedi.
+- **Tem–Kas 2025 yok:** veri erişimi sınırlı (kullanıcı); yaz yalnız Haziran ile temsil ediliyor (metinde böyle).
+- **v1.4 etiketi** (8641258): `docs/revizyon_onkayit.md` var; `onkayit_katman2.md`, `onkayit_ileriye_donuk.md` ve R21–R27 sonuçları yok →
+  gönderimden önce yeni GitHub + Zenodo sürümü gerekir (backmatter'da `\todo`).
+- **CLM işleyici sürümü:** denetlenen 3 dosyada (1 Mar, 5 Nis, 24 Ara 2025) `baseline_version`, `processor_version`, `algorithm_version` boş;
+  EUMETSAT kullanıcı desteğine sorulacak. 2026 dosyaları denetlenmedi.
+- **M8:** TAAC araştırma makalesi sınırı 100.000 karakter (öz, tablo, altyazı, kaynaklar dâhil). Makale sınırı ~3.000 aşıyor → üçte bir kısaltma
+  zorunlu değil, ~88–92 bine sınırlı kısaltma önerildi (kullanıcı onayı bekliyor). Arşivdeki TAAC makaleleri ~54–108 bin.
+
 ## 3. Komutlar
 
 ### 3.1 Veri hazırlama (yerel, tek seferlik) — sıra: aux → labels → splits → export
@@ -1451,6 +1465,7 @@ python src\analyze_preds.py --dir artifacts_v3 --out artifacts_v3/analysis --ref
 | `src/error_analysis.py` | P8 hata analizi: gece, nem, NWC sınıfı, okta, kar (K33) |
 | `src/predict_rows.py` | Kayıtlı v3 ağırlıklarıyla H5 satırlarına tahmin (P9 keep ekleri; güvenlik kontrollü) (K34) |
 | `src/label_sensitivity.py` | P9 etiket tanımı duyarlılığı (verify / keep / 0–≥1 okta) (K34) |
+| `src/station_counts.py` | Etiket kaynağı istasyon sayıları: 179 tekil, listede 132 — K79 |
 | `src/parallax_shift.py` | P10 paralaks kaydırması (istasyon × CTH, ızgara 6 km) (K34) |
 | `src/summarize_scenes.py` | Sahne JSON'ları → `scenes_summary.csv` (tutarlılık, faz deseni, süre; torch gerekmez) |
 | `src/bench_speed.py` | Model başına eğitim/değerlendirme hızı (sentetik), koşu süresi tahmini, iş parçacığı seçimi |
@@ -1558,7 +1573,7 @@ güncel komutlar §3. `task.md` ve `implementation_plan.md` silindi (K64). `note
 - [x] ~~Katman 2'yi koş ve metne işle~~ — K77, K78.
 - [x] ~~R22–R27'yi `mtgclm` ortamında yeniden koş ve CSV'leri karşılaştır~~ — K78 (aynı).
 - [x] ~~`mtgclm` ortamında MKL/BLAS sorununu onar~~ — numpy matris çarpımı ve corrcoef artık çalışıyor (29 Ara, K78). _Eski metin:_ `python src/awos_leave_own_out.py --h5 C:/mtg/mtg_train_v2.h5 --threads 12`; `python src/revision2_analyses.py --task all --ims_dir F:/ims`; sonuçları ön-kayıtlı kurallara göre metne işle — K76.
-- [ ] Üç `\todo` (Tem–Kas 2025 nedeni, ileriye dönük ön kayıt, v1.4 etiketi); 94 örneksiz istasyonun nedeni; CLM processing baseline sürümleri; satpy 0.48.0 DOI; radar ölçeğinin dBZ karşılığı (MGM) — K76.
+- [ ] (İlk ikisi, istasyon sayısı ve radar ölçeği tamam, K79; kalan: yeni sürüm v1.5 + DOI, CLM sürümü, satpy DOI) Üç `\todo` (Tem–Kas 2025 nedeni, ileriye dönük ön kayıt, v1.4 etiketi); 94 örneksiz istasyonun nedeni; CLM processing baseline sürümleri; satpy 0.48.0 DOI; radar ölçeğinin dBZ karşılığı (MGM) — K76.
 - [ ] (MAP Öz'ü tamam, K78) Metni ~üçte bir kısalt (M8); Fig. 6c yükseklik bantlarını 500 m'ye çek — K76.
 - [ ] İleriye dönük test Tem–Kas 2026 (her üç günden biri, önce Tem–Ağu) — K76.
 - [ ] **Kullanıcının işleri (D2–D9):** refs.bib `verified` denetimi, YZ beyanı (sürüm + tarih), sahiplenme turu, YZ'siz özet, 15 soru, benzerlik taraması, bağımsız sayı doğrulaması, prova.
