@@ -4,7 +4,7 @@ Bu dosya, Claude Code / Cowork oturumlarının projeyi sıfırdan anlamadan kald
 devam edebilmesi için tutulur. **Yeni bir karar alındığında (model seçimi, veri bölme,
 etiket politikası, eğitim komutu) bu dosyaya birkaç satır ekleyin.**
 
-Son güncelleme: 2026-12-28
+Son güncelleme: 2026-12-29
 
 ---
 
@@ -1257,6 +1257,33 @@ bulut yoğunluğunu da tutarlı sıraladığının dolaylı kanıtı.
   `docs/revizyon_onkayit.md`'yi içeren commit'te olması — K75); 94 istasyonun neden örneksiz kaldığı (hakem küçük 1); CLM processing baseline sürümleri; satpy 0.48.0 DOI;
   MAP Öz'ü güncellenmedi ("snow does not cause false detections" hâlâ orada); metin üçte bir kısaltma (M8) yapılmadı.
 
+### K77 — 28 Ara 2026: R21 kendi AWOS'u dışarıda — ön kayıt kuralı sağlandı
+- `src/awos_leave_own_out.py` (excl 3 km; satır başına medyan 1 AWOS çıkarıldı, sıfır çıkarılan satır yok). Kontroller: yeniden kurulum t2m
+  0,016 K, rh2m 0,031 % (eşik 0,15 / 0,6); kayıtlı tahminle fark 1,2e-7 (12/12 koşu).
+- test_station: **B_full_loo − C_noawos +0,0034 [+0,0012, +0,0058]**, p < 0,001 → kural (docs/onkayit_katman2.md R21) sağlandı: AWOS katkısı
+  istasyonun kendi termometresi olmadan da var. B_full_loo − B_full +0,0003 [−0,0001, +0,0006] (betimsel; çıkarma skoru düşürmüyor).
+  C_t2m_loo − C_noawos +0,0033 [+0,0009, +0,0066]. test_both: hepsi sıfır içeriyor (B_full_loo − C_noawos −0,0014 [−0,0066, +0,0025]).
+- Metin: inputs.tex (sonuç + kontrol cümlesi), 05_discussion Sınırlılıklar (10–20 km test edilmedi), 06_conclusions (+0,003, kendi AWOS'u olmadan da).
+- R22–R27 (`revision2_analyses.py`) çıktıları henüz yok. **Güncelleme 29 Ara:** üretildi, K78.
+
+### K78 — 29 Ara 2026: R22–R27 sonuçları — ön kayıt kuralları uygulandı, metne işlendi
+- **Betik:** iki gerçek hata (`buffer` tarih türü, `ims` `.date()`) düzeltildi; ürün değerleri `ref_rows_all.npz`'den, tohum her görevde 0'dan.
+  Kullanıcının `distance`/`oof` çökmesi bulut ortamında (pandas 3.0.5, numpy 2.5.3) **yeniden üretilemedi**; neden 29 Ara'da bulundu: yeni PC'deki
+  `mtgclm` ortamında numpy'ın ilk BLAS çağrısı 0xc06d007e (DLL bulunamadı) ile Python hatası vermeden kapanıyor (conda-forge MKL 2026.1.0 +
+  pip torch 2.16.0). Betikten önce `import torch` yapılınca çalışıyor. **29 Ara'da `mtgclm`'de yeniden koşuldu:** yedi CSV VM sürümüyle aynı
+  (en büyük fark 1,4e-14). Ortam onarılana dek torch yüklemeyen analiz betikleri sessizce çökebilir → çıkış kodunu denetle. B_full tek bölme skorları main_table ile aynı (0,9564 / 0,9404 / 0,9501).
+- **R22 uzaklık:** test_station ρ −0,19 (p 0,32), uzak − yakın +0,003 [−0,036, +0,036] → düşüş yok (tek cümle; 30 istasyon, güç düşük).
+- **R23 tampon:** ≤1 gün: 0,953, fark +0,016 [−0,014, +0,033]; ≤2 gün: **0,948**, komşu − iç +0,021 [+0,0003, +0,042] → 2 günde kural kıl payı
+  tetiklendi (başka tohumda alt sınır ≈ 0) → tamponlu 0,948 Öz ve Bulgular'da.
+- **R24:** istasyon-saat başına bir: |Δ| ≤ 0,0042; istasyon ağırlıklı: en çok 0,0064 (test_both A_sat) > 0,005 → Tablo 3'e sütun, Öz'e not.
+- **R25 (183 gün, CV_B, SYNOP, r30):** CLM +0,051 [+0,044, +0,058], NWC +0,031 [+0,026, +0,036]; üç dönemde ve bütün aydınlanma × yükseklik
+  hücrelerinde pozitif → kural sağlandı; yeni ana metin tablosu `tab06_cv_products` (makalede Tablo 4, ablasyon Tablo 5'e kaydı).
+- **R26:** istasyon-ay anomali korelasyonu CNN 0,986, CLM 0,959 (mevsim döngüsü dâhil; nokta modeli, harita değil) → 0,5 sınırı aşıldı, kısıt yok.
+- **R27 (IMS, CV dış-kat):** yanlış alarm karlı %4,2 / karsız %3,8 [3,1, 4,6] → fark yok; ≥1500 m %5,7 / %9,4 [6,0, 13,2] (karda daha düşük, yalnız
+  sayı). CLM %74,8 / %7,1, NWC %10,1 / %6,0. breakdowns.tex'teki kategorik kar cümlesi yumuşatıldı.
+- **MAP Öz'ü** TAAC çerçevesine getirildi ("agree better", kar cümlesi sayıyla). `docs/onkayit_ileriye_donuk.md` §5: 18 ağırlığın SHA-256'sı, B_norad
+  eklendi; **hgb_aux modeli diske hiç kaydedilmemiş** → karar açık. verify_numbers 520 / 0.
+
 ## 3. Komutlar
 
 ### 3.1 Veri hazırlama (yerel, tek seferlik) — sıra: aux → labels → splits → export
@@ -1526,10 +1553,13 @@ güncel komutlar §3. `task.md` ve `implementation_plan.md` silindi (K64). `note
 - [x] ~~C1b koşusu~~ — K72 (belirsiz).
 - [ ] **Windows'ta:** `make_all.py` (Fig. 9 Arial), VM'de koşulan K66 analizlerini `mtgclm` ortamında yeniden koş, `build_docx.py --journal both`.
 - [x] ~~Gayriresmî hakem raporu (18 Ara) Katman 1 metin revizyonu~~ — K76.
-- [ ] **Ön kayıtları commit et** (`docs/onkayit_katman2.md`, `docs/onkayit_ileriye_donuk.md`; SHA-256 listesini doldur) — K76.
-- [ ] **Katman 2'yi koş:** `python src/awos_leave_own_out.py --h5 C:/mtg/mtg_train_v2.h5 --threads 12`; `python src/revision2_analyses.py --task all --ims_dir F:/ims`; sonuçları ön-kayıtlı kurallara göre metne işle — K76.
+- [x] ~~Ön kayıtları commit et; SHA-256 listesini doldur~~ — K76, K78.
+- [ ] İleriye dönük ön kayıtta `hgb_aux`: yeniden kur + doğrula + özetle ya da listeden çıkar (gönderimden önce) — K78.
+- [x] ~~Katman 2'yi koş ve metne işle~~ — K77, K78.
+- [x] ~~R22–R27'yi `mtgclm` ortamında yeniden koş ve CSV'leri karşılaştır~~ — K78 (aynı).
+- [ ] `mtgclm` ortamında MKL/BLAS sorununu onar (libblas → openblas), sonra bir analizi `import torch` olmadan dene — K78. _Eski metin:_ `python src/awos_leave_own_out.py --h5 C:/mtg/mtg_train_v2.h5 --threads 12`; `python src/revision2_analyses.py --task all --ims_dir F:/ims`; sonuçları ön-kayıtlı kurallara göre metne işle — K76.
 - [ ] Üç `\todo` (Tem–Kas 2025 nedeni, ileriye dönük ön kayıt, v1.4 etiketi); 94 örneksiz istasyonun nedeni; CLM processing baseline sürümleri; satpy 0.48.0 DOI; radar ölçeğinin dBZ karşılığı (MGM) — K76.
-- [ ] MAP Öz'ünü TAAC çerçevesine getir; metni ~üçte bir kısalt (M8); Fig. 6c yükseklik bantlarını 500 m'ye çek — K76.
+- [ ] (MAP Öz'ü tamam, K78) Metni ~üçte bir kısalt (M8); Fig. 6c yükseklik bantlarını 500 m'ye çek — K76.
 - [ ] İleriye dönük test Tem–Kas 2026 (her üç günden biri, önce Tem–Ağu) — K76.
 - [ ] **Kullanıcının işleri (D2–D9):** refs.bib `verified` denetimi, YZ beyanı (sürüm + tarih), sahiplenme turu, YZ'siz özet, 15 soru, benzerlik taraması, bağımsız sayı doğrulaması, prova.
 - [x] ~~`task.md`'yi v2 fazlarıyla güncelle~~ — dosya silindi; açık işler yalnız bu listede (K64).
