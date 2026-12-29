@@ -1271,7 +1271,7 @@ bulut yoğunluğunu da tutarlı sıraladığının dolaylı kanıtı.
   Kullanıcının `distance`/`oof` çökmesi bulut ortamında (pandas 3.0.5, numpy 2.5.3) **yeniden üretilemedi**; neden 29 Ara'da bulundu: yeni PC'deki
   `mtgclm` ortamında numpy'ın ilk BLAS çağrısı 0xc06d007e (DLL bulunamadı) ile Python hatası vermeden kapanıyor (conda-forge MKL 2026.1.0 +
   pip torch 2.16.0). Betikten önce `import torch` yapılınca çalışıyor. **29 Ara'da `mtgclm`'de yeniden koşuldu:** yedi CSV VM sürümüyle aynı
-  (en büyük fark 1,4e-14). Ortam onarılana dek torch yüklemeyen analiz betikleri sessizce çökebilir → çıkış kodunu denetle. B_full tek bölme skorları main_table ile aynı (0,9564 / 0,9404 / 0,9501).
+  (en büyük fark 1,4e-14). Aynı gün onarıldı (libblas OpenBLAS'a geçirildi; numpy BLAS denemesi kod 0). B_full tek bölme skorları main_table ile aynı (0,9564 / 0,9404 / 0,9501).
 - **R22 uzaklık:** test_station ρ −0,19 (p 0,32), uzak − yakın +0,003 [−0,036, +0,036] → düşüş yok (tek cümle; 30 istasyon, güç düşük).
 - **R23 tampon:** ≤1 gün: 0,953, fark +0,016 [−0,014, +0,033]; ≤2 gün: **0,948**, komşu − iç +0,021 [+0,0003, +0,042] → 2 günde kural kıl payı
   tetiklendi (başka tohumda alt sınır ≈ 0) → tamponlu 0,948 Öz ve Bulgular'da.
@@ -1282,7 +1282,7 @@ bulut yoğunluğunu da tutarlı sıraladığının dolaylı kanıtı.
 - **R27 (IMS, CV dış-kat):** yanlış alarm karlı %4,2 / karsız %3,8 [3,1, 4,6] → fark yok; ≥1500 m %5,7 / %9,4 [6,0, 13,2] (karda daha düşük, yalnız
   sayı). CLM %74,8 / %7,1, NWC %10,1 / %6,0. breakdowns.tex'teki kategorik kar cümlesi yumuşatıldı.
 - **MAP Öz'ü** TAAC çerçevesine getirildi ("agree better", kar cümlesi sayıyla). `docs/onkayit_ileriye_donuk.md` §5: 18 ağırlığın SHA-256'sı, B_norad
-  eklendi; **hgb_aux modeli diske hiç kaydedilmemiş** → karar açık. verify_numbers 520 / 0.
+  eklendi; hgb_aux modeli diske hiç kaydedilmemiş → **listeden çıkarıldı** (kullanıcı, 29 Ara). verify_numbers 520 / 0.
 
 ## 3. Komutlar
 
@@ -1554,10 +1554,10 @@ güncel komutlar §3. `task.md` ve `implementation_plan.md` silindi (K64). `note
 - [ ] **Windows'ta:** `make_all.py` (Fig. 9 Arial), VM'de koşulan K66 analizlerini `mtgclm` ortamında yeniden koş, `build_docx.py --journal both`.
 - [x] ~~Gayriresmî hakem raporu (18 Ara) Katman 1 metin revizyonu~~ — K76.
 - [x] ~~Ön kayıtları commit et; SHA-256 listesini doldur~~ — K76, K78.
-- [ ] İleriye dönük ön kayıtta `hgb_aux`: yeniden kur + doğrula + özetle ya da listeden çıkar (gönderimden önce) — K78.
+- [x] ~~İleriye dönük ön kayıtta `hgb_aux`~~ — listeden çıkarıldı (K78).
 - [x] ~~Katman 2'yi koş ve metne işle~~ — K77, K78.
 - [x] ~~R22–R27'yi `mtgclm` ortamında yeniden koş ve CSV'leri karşılaştır~~ — K78 (aynı).
-- [ ] `mtgclm` ortamında MKL/BLAS sorununu onar (libblas → openblas), sonra bir analizi `import torch` olmadan dene — K78. _Eski metin:_ `python src/awos_leave_own_out.py --h5 C:/mtg/mtg_train_v2.h5 --threads 12`; `python src/revision2_analyses.py --task all --ims_dir F:/ims`; sonuçları ön-kayıtlı kurallara göre metne işle — K76.
+- [x] ~~`mtgclm` ortamında MKL/BLAS sorununu onar~~ — numpy matris çarpımı ve corrcoef artık çalışıyor (29 Ara, K78). _Eski metin:_ `python src/awos_leave_own_out.py --h5 C:/mtg/mtg_train_v2.h5 --threads 12`; `python src/revision2_analyses.py --task all --ims_dir F:/ims`; sonuçları ön-kayıtlı kurallara göre metne işle — K76.
 - [ ] Üç `\todo` (Tem–Kas 2025 nedeni, ileriye dönük ön kayıt, v1.4 etiketi); 94 örneksiz istasyonun nedeni; CLM processing baseline sürümleri; satpy 0.48.0 DOI; radar ölçeğinin dBZ karşılığı (MGM) — K76.
 - [ ] (MAP Öz'ü tamam, K78) Metni ~üçte bir kısalt (M8); Fig. 6c yükseklik bantlarını 500 m'ye çek — K76.
 - [ ] İleriye dönük test Tem–Kas 2026 (her üç günden biri, önce Tem–Ağu) — K76.
