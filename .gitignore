@@ -83,3 +83,7 @@ artifacts_sample/
 artifacts_v3/scenes/*.png
 artifacts_v3/climatology/regions.npz
 artifacts_v3/analysis/parallax_grid_6km.npz
+
+# FCI piksel değerleri içerir (yeniden dağıtılmaz, K63) ve deneme koşusu
+artifacts_v3/analysis/snow_signature_pixels_sample.csv.gz
+artifacts_v3/analysis/_deneme/
