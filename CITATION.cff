@@ -9,7 +9,7 @@ authors:
     orcid: "https://orcid.org/0000-0002-4849-747X"
   - given-names: Yasin
     family-names: "Er"
-    affiliation: "Department of Computer Engineering, Faculty of Engineering, Necmettin Erbakan University, Konya, Türkiye"
+    affiliation: "Department of Computer Engineering, Graduate School of Natural and Applied Sciences, Necmettin Erbakan University, Konya, Türkiye; Turkish State Meteorological Service, Ankara, Türkiye"
     orcid: "https://orcid.org/0000-0001-6729-5278"
 repository-code: "https://github.com/ysnre/MTGCLM"
 url: "https://github.com/ysnre/MTGCLM"
@@ -19,8 +19,11 @@ identifiers:
     value: "10.5281/zenodo.24112649"
     description: "Zenodo archive, all versions (concept DOI)"
   - type: doi
+    value: "10.5281/zenodo.25894348"
+    description: "Zenodo archive, version 1.5 (release corresponding to the article)"
+  - type: doi
     value: "10.5281/zenodo.24785858"
-    description: "Zenodo archive, version 1.4 (release corresponding to the article)"
+    description: "Zenodo archive, version 1.4"
   - type: doi
     value: "10.5281/zenodo.24560405"
     description: "Zenodo archive, version 1.3"
@@ -28,8 +31,8 @@ identifiers:
     value: "10.5281/zenodo.24112650"
     description: "Zenodo archive, version 1.0 (split files and run results only)"
 license: MIT
-version: "2.0.0"
-date-released: "2026-09-17"
+version: "1.5"
+date-released: "2027-01-02"
 keywords:
   - cloud masking
   - Meteosat Third Generation
