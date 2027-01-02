@@ -1,0 +1,27 @@
+{
+ "excl_km": 3.0,
+ "n_rows": {
+  "test_station": 43865,
+  "test_both": 10215
+ },
+ "kontrol_yeniden_kurulum": {
+  "t2m_max_fark": 0.0155792236328125,
+  "rh2m_max_fark": 0.03125
+ },
+ "çıkarılan_AWOS_medyan": 1.0,
+ "çıkarılan_AWOS_sıfır_olan_satır": 0,
+ "kontrol_tahmin": {
+  "B_full_s1_test_station": 1.1920928955078125e-07,
+  "B_full_s1_test_both": 1.1920928955078125e-07,
+  "B_full_s2_test_station": 1.1920928955078125e-07,
+  "B_full_s2_test_both": 1.1920928955078125e-07,
+  "B_full_s3_test_station": 1.1920928955078125e-07,
+  "B_full_s3_test_both": 1.1920928955078125e-07,
+  "C_t2m_s1_test_station": 1.1920928955078125e-07,
+  "C_t2m_s1_test_both": 1.1920928955078125e-07,
+  "C_t2m_s2_test_station": 1.1920928955078125e-07,
+  "C_t2m_s2_test_both": 1.1920928955078125e-07,
+  "C_t2m_s3_test_station": 1.1920928955078125e-07,
+  "C_t2m_s3_test_both": 1.1920928955078125e-07
+ }
+}
