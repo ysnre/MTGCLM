@@ -4,7 +4,7 @@ Bu dosya, Claude Code / Cowork oturumlarının projeyi sıfırdan anlamadan kald
 devam edebilmesi için tutulur. **Yeni bir karar alındığında (model seçimi, veri bölme,
 etiket politikası, eğitim komutu) bu dosyaya birkaç satır ekleyin.**
 
-Son güncelleme: 2026-12-31
+Son güncelleme: 2027-01-02
 
 ---
 
@@ -1326,6 +1326,16 @@ bulut yoğunluğunu da tutarlı sıraladığının dolaylı kanıtı.
   `docs/release_notes_v1.5.md`. v1.4'e göre yalnız `results/analysis`'e 12 dosya eklendi (R21–R27, IMS denetimi, istasyon sayıları). **Yayımlanmadı; DOI bekleniyor.**
 - **Açık:** Taravat2015, Andreev_2025 (tam metin yalnız Rusça), Ojha_2023 hâlâ `\citeu`; AI beyanındaki "every reference" cümlesi bunlar okununca doğru olur.
 
+### K82 — 2 Oca 2027: v1.5 denetimi, üç kaynak okundu
+- **v1.5 etiketi eksikti:** R21 sonuçları (`awos_leave_own_out.csv`, `_info.json`) 28 Ara'dan beri commit edilmemişti; sürüm notu ise bunları
+  sayıyor. Zenodo paketinde (results.zip) vardı. Dosyalar eklendi, etiket son commit'e taşınacak.
+- `snow_signature_pixels_sample.csv.gz` ve `_deneme/` FCI piksel değeri içerir → .gitignore (K63: yeniden dağıtılmaz).
+- Taravat2015, Andreev_2025 (Rusça), Ojha_2023 tam metinden okundu → `verified = {yes}`, `\citep`; Giriş'te iki ifade daraltıldı
+  (SEVIRI "by day"; olasılıksal maske "INSAT-3D imager"). Kalan `\citeu` 0, `\todo` 0. Notlar `literature_notes.md`.
+- Tam metni okunmamış atıf: altı yöntem klasiği (He2016, Breiman2001, Kunsch1989, Sundararajan2017, Benjamini1995, Holm1979) ve Wehr2023 (yalnız öz);
+  AI beyanındaki "every reference" için yazarlar bunları da görmeli.
+- Zenodo v1.5 DOI'si 10.5281/zenodo.25894348 ayırtıldı ve dosyalara işlendi.
+
 ## 3. Komutlar
 
 ### 3.1 Veri hazırlama (yerel, tek seferlik) — sıra: aux → labels → splits → export
@@ -1605,7 +1615,7 @@ güncel komutlar §3. `task.md` ve `implementation_plan.md` silindi (K64). `note
 - [x] ~~`mtgclm` ortamında MKL/BLAS sorununu onar~~ — numpy matris çarpımı ve corrcoef artık çalışıyor (29 Ara, K78). _Eski metin:_ `python src/awos_leave_own_out.py --h5 C:/mtg/mtg_train_v2.h5 --threads 12`; `python src/revision2_analyses.py --task all --ims_dir F:/ims`; sonuçları ön-kayıtlı kurallara göre metne işle — K76.
 - [ ] (İlk ikisi, istasyon sayısı ve radar ölçeği tamam, K79; kalan: yeni sürüm v1.5 + DOI, CLM sürümü, satpy DOI) Üç `\todo` (Tem–Kas 2025 nedeni, ileriye dönük ön kayıt, v1.4 etiketi); 94 örneksiz istasyonun nedeni; CLM processing baseline sürümleri; satpy 0.48.0 DOI; radar ölçeğinin dBZ karşılığı (MGM) — K76.
 - [ ] v1.5'i yayımla (`zenodo_package/v1.5_ADIMLAR.md`), ardından `set_release.py` + `refresh_submission.py` — K81.
-- [ ] Taravat2015, Andreev_2025, Ojha_2023 tam metinlerini oku; `\citeu` → `\citep` — K81.
+- [x] ~~Taravat2015, Andreev_2025, Ojha_2023 tam metinlerini oku; `\citeu` → `\citep`~~ — K82.
 - [ ] (MAP Öz'ü tamam, K78; kısaltma tamam, K80) ~~Metni ~üçte bir kısalt (M8)~~; Fig. 6c yükseklik bantlarını 500 m'ye çek — K76.
 - [ ] İleriye dönük test Tem–Kas 2026 (her üç günden biri, önce Tem–Ağu) — K76.
 - [ ] **Kullanıcının işleri (D2–D9):** refs.bib `verified` denetimi, YZ beyanı (sürüm + tarih), sahiplenme turu, YZ'siz özet, 15 soru, benzerlik taraması, bağımsız sayı doğrulaması, prova.
