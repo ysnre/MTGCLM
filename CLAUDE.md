@@ -4,7 +4,7 @@ Bu dosya, Claude Code / Cowork oturumlarının projeyi sıfırdan anlamadan kald
 devam edebilmesi için tutulur. **Yeni bir karar alındığında (model seçimi, veri bölme,
 etiket politikası, eğitim komutu) bu dosyaya birkaç satır ekleyin.**
 
-Son güncelleme: 2026-12-29
+Son güncelleme: 2026-12-31
 
 ---
 
@@ -1311,6 +1311,21 @@ bulut yoğunluğunu da tutarlı sıraladığının dolaylı kanıtı.
   "inconclusive", keşifsel ibareleri) kaldı. Ek tablo numaraları ilk atıf sırasına göre yeniden (kar/VZA S16, IMS S18, kalibre referans S14).
   verify_numbers 403 / 0; TAAC 34 + 18, MAP 35 + 17 sayfa; yedekler `paper/_prev/*_20261229c.*`, PDF `paper/build_20261229b/`.
 
+### K81 — 31 Ara 2026: yeni PC'de derleme, Tablo 5'in yeri, yazar kurumları, v1.5 paketi
+- **Yeni PC (MiKTeX 25.12):** `cuted.sty` (sttools) eksikti; paketler kurulunca dört PDF derlendi. Önceki derlemeler (3 Ara log'u) TeX Live/Debian,
+  yani bulut ortamında yapılmıştı. BibTeX ay uyarıları eskiden de vardı (1 Ara `main.blg`: aynı 5 uyarı); refs.bib'de `June/July/Sept` →
+  `jun/jul/sep` (15 satır), uyarı 0.
+- **Girdi ablasyonu tablosu kaynakçadan sonraya kayıyordu:** sn-jnl `\floatpagefraction` 0,887; tablo ne metin sayfasına ne şekil sayfasına
+  sığıyordu. preamble.tex'te 0,75 → TAAC Tablo 5 s. 21, MAP Tablo 6 s. 20. Öz'de matematik kalın çıkıyordu (`\boldmath` sızıntısı) → düzeltildi.
+- **Yazar kurumları (kullanıcı):** S. Koçer — NEÜ Mühendislik Fakültesi, Bilgisayar Müh.; Y. Er — NEÜ Fen Bilimleri Enstitüsü, Bilgisayar Müh. +
+  MGM. frontmatter, supplementary, CITATION.cff, declarations güncellendi.
+- **Araçlar:** `paper/tools/refresh_submission.py` (derleme + şekil + Word + kapak mektubu → `submission/`), `paper/tools/set_release.py`
+  (sürüm + DOI'yi makale, kapak mektubu, README, CITATION, sürüm notuna yazar). `export_figures.py` artık yeni olan .aux'u okur.
+  Word başlıkları siyah (stil adı eşleşmiyordu). MAP kapak mektubu Öz ile uyumlu hâle getirildi.
+- **Zenodo/GitHub v1.5:** paket `zenodo_package/v1.5_upload/`, adımlar `zenodo_package/v1.5_ADIMLAR.md`, sürüm notu
+  `docs/release_notes_v1.5.md`. v1.4'e göre yalnız `results/analysis`'e 12 dosya eklendi (R21–R27, IMS denetimi, istasyon sayıları). **Yayımlanmadı; DOI bekleniyor.**
+- **Açık:** Taravat2015, Andreev_2025 (tam metin yalnız Rusça), Ojha_2023 hâlâ `\citeu`; AI beyanındaki "every reference" cümlesi bunlar okununca doğru olur.
+
 ## 3. Komutlar
 
 ### 3.1 Veri hazırlama (yerel, tek seferlik) — sıra: aux → labels → splits → export
@@ -1519,6 +1534,7 @@ python src\analyze_preds.py --dir artifacts_v3 --out artifacts_v3/analysis --ref
 | `src/channels.py` | Doğrulanmış H5 kanal sırası (tek kaynak), dalga boyları, P3 grupları — K24/K25 |
 | `src/channel_importance.py` | P3: permütasyon önemi + Integrated Gradients, kayıtlı tahminlerle güvenlik kontrolü — K25 |
 | `src/verify_channel_order.py` | Kompakt H5 kanal sırasını ham NetCDF ile eşleştirir (salt okuma) — K23 |
+| `paper/tools/refresh_submission.py`, `set_release.py` | Gönderim klasörünü tek komutla yeniler; yeni sürüm + Zenodo DOI'sini her yere yazar — K81 |
 | `paper/tools/build.py`, `count_chars.py`, `captions2tex.py` | Derleme (TAAC/MAP, taslak/gönderim), TAAC karakter sayımı, altyazı dönüşümü — K22 |
 | `paper/figures/make_*.py`, `figdata.py`, `make_all.py` | Makale şekilleri (Fig. 1, 4, 5, 6, 10) ve tabloları (Tab. 2–5, S1–S2); `make_all.py` hepsini üretip kontrol raporlarını özetler (K21) |
 | `README.md`, `LICENSE`, `CITATION.cff`, `.gitignore` | Depo iskeleti + veri bulunabilirliği beyanı |
@@ -1588,6 +1604,8 @@ güncel komutlar §3. `task.md` ve `implementation_plan.md` silindi (K64). `note
 - [x] ~~R22–R27'yi `mtgclm` ortamında yeniden koş ve CSV'leri karşılaştır~~ — K78 (aynı).
 - [x] ~~`mtgclm` ortamında MKL/BLAS sorununu onar~~ — numpy matris çarpımı ve corrcoef artık çalışıyor (29 Ara, K78). _Eski metin:_ `python src/awos_leave_own_out.py --h5 C:/mtg/mtg_train_v2.h5 --threads 12`; `python src/revision2_analyses.py --task all --ims_dir F:/ims`; sonuçları ön-kayıtlı kurallara göre metne işle — K76.
 - [ ] (İlk ikisi, istasyon sayısı ve radar ölçeği tamam, K79; kalan: yeni sürüm v1.5 + DOI, CLM sürümü, satpy DOI) Üç `\todo` (Tem–Kas 2025 nedeni, ileriye dönük ön kayıt, v1.4 etiketi); 94 örneksiz istasyonun nedeni; CLM processing baseline sürümleri; satpy 0.48.0 DOI; radar ölçeğinin dBZ karşılığı (MGM) — K76.
+- [ ] v1.5'i yayımla (`zenodo_package/v1.5_ADIMLAR.md`), ardından `set_release.py` + `refresh_submission.py` — K81.
+- [ ] Taravat2015, Andreev_2025, Ojha_2023 tam metinlerini oku; `\citeu` → `\citep` — K81.
 - [ ] (MAP Öz'ü tamam, K78; kısaltma tamam, K80) ~~Metni ~üçte bir kısalt (M8)~~; Fig. 6c yükseklik bantlarını 500 m'ye çek — K76.
 - [ ] İleriye dönük test Tem–Kas 2026 (her üç günden biri, önce Tem–Ağu) — K76.
 - [ ] **Kullanıcının işleri (D2–D9):** refs.bib `verified` denetimi, YZ beyanı (sürüm + tarih), sahiplenme turu, YZ'siz özet, 15 soru, benzerlik taraması, bağımsız sayı doğrulaması, prova.
