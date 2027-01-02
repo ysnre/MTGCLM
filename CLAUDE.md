@@ -1334,7 +1334,8 @@ bulut yoğunluğunu da tutarlı sıraladığının dolaylı kanıtı.
   (SEVIRI "by day"; olasılıksal maske "INSAT-3D imager"). Kalan `\citeu` 0, `\todo` 0. Notlar `literature_notes.md`.
 - Tam metni okunmamış atıf: altı yöntem klasiği (He2016, Breiman2001, Kunsch1989, Sundararajan2017, Benjamini1995, Holm1979) ve Wehr2023 (yalnız öz);
   AI beyanındaki "every reference" için yazarlar bunları da görmeli.
-- Zenodo v1.5 DOI'si 10.5281/zenodo.25894348 ayırtıldı ve dosyalara işlendi.
+- Zenodo v1.5 DOI'si 10.5281/zenodo.25894348 dosyalara işlendi. **Yayımlandı (2 Oca 2027)**; 7 dosyanın md5'i yerel `v1.5_upload/` ile aynı; GitHub etiketi `f0619d9`.
+- `submission/` yeniden üretildi ve denetlendi. `export_figures.py` uyarısı artık yalnız şekil dosyalarına bakar (makale/kapak mektubunu "elle silin" diye listeliyordu).
 
 ## 3. Komutlar
 
@@ -1614,7 +1615,7 @@ güncel komutlar §3. `task.md` ve `implementation_plan.md` silindi (K64). `note
 - [x] ~~R22–R27'yi `mtgclm` ortamında yeniden koş ve CSV'leri karşılaştır~~ — K78 (aynı).
 - [x] ~~`mtgclm` ortamında MKL/BLAS sorununu onar~~ — numpy matris çarpımı ve corrcoef artık çalışıyor (29 Ara, K78). _Eski metin:_ `python src/awos_leave_own_out.py --h5 C:/mtg/mtg_train_v2.h5 --threads 12`; `python src/revision2_analyses.py --task all --ims_dir F:/ims`; sonuçları ön-kayıtlı kurallara göre metne işle — K76.
 - [ ] (İlk ikisi, istasyon sayısı ve radar ölçeği tamam, K79; kalan: yeni sürüm v1.5 + DOI, CLM sürümü, satpy DOI) Üç `\todo` (Tem–Kas 2025 nedeni, ileriye dönük ön kayıt, v1.4 etiketi); 94 örneksiz istasyonun nedeni; CLM processing baseline sürümleri; satpy 0.48.0 DOI; radar ölçeğinin dBZ karşılığı (MGM) — K76.
-- [ ] v1.5'i yayımla (`zenodo_package/v1.5_ADIMLAR.md`), ardından `set_release.py` + `refresh_submission.py` — K81.
+- [x] ~~v1.5'i yayımla, ardından `set_release.py` + `refresh_submission.py`~~ — K82.
 - [x] ~~Taravat2015, Andreev_2025, Ojha_2023 tam metinlerini oku; `\citeu` → `\citep`~~ — K82.
 - [ ] (MAP Öz'ü tamam, K78; kısaltma tamam, K80) ~~Metni ~üçte bir kısalt (M8)~~; Fig. 6c yükseklik bantlarını 500 m'ye çek — K76.
 - [ ] İleriye dönük test Tem–Kas 2026 (her üç günden biri, önce Tem–Ağu) — K76.
